@@ -40,6 +40,7 @@
   let filteredProjects = [...projects];
   let currentModalIndex = 0;
   let lastFocusedElement = null;
+  let pushedModalHistory = false;
 
   function buildWhatsAppUrl(customMessage) {
     const phone = (config.whatsappNumber || "5562992172744").replace(/\D/g, "");
@@ -146,7 +147,7 @@
     portfolioGrid.innerHTML = filteredProjects
       .map((project, index) => {
         const hasVideo = (project.media || []).some(
-          (m) => m.type === "video" || m.type === "embed"
+          (m) => m.type === "video" || m.type === "embed" || m.type === "teaser"
         );
         const fallbackAttr = project.fallbackThumbnail
           ? `onerror="this.onerror=null;this.src='${escapeHtml(project.fallbackThumbnail)}';"`
@@ -231,6 +232,108 @@
     const captionHtml = item.caption
       ? `<span class="modal__media-caption">${escapeHtml(item.caption)}</span>`
       : "";
+
+    if (item.type === "teaser") {
+      const driveHref = item.driveUrl || "#";
+      modalMediaStage.innerHTML = `
+        <div class="teaser-player">
+          <video
+            playsinline
+            webkit-playsinline
+            muted
+            autoplay
+            preload="auto"
+            ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""}
+          >
+            <source src="${escapeHtml(item.src)}" type="video/mp4" />
+          </video>
+
+          <div class="teaser-hud">
+            <span class="teaser-hud__pill" data-teaser-timer>Prévia · 5s</span>
+            <button type="button" class="teaser-hud__btn" data-teaser-mute aria-label="Ativar ou silenciar som">
+              🔇 Som
+            </button>
+          </div>
+
+          <div class="teaser-progress" aria-hidden="true">
+            <div class="teaser-progress__bar" data-teaser-bar></div>
+          </div>
+
+          <div class="teaser-gate" data-teaser-gate>
+            <span class="teaser-gate__tag">Prévia de 5 segundos</span>
+            <p class="teaser-gate__title">Quer assistir ao vídeo completo em alta qualidade?</p>
+            <div class="teaser-gate__actions">
+              <a href="${escapeHtml(driveHref)}" target="_blank" rel="noopener noreferrer" class="teaser-gate__primary">
+                <span>Assistir no Google Drive</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button type="button" class="teaser-gate__replay" data-teaser-replay>
+                ↻ Rever prévia
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const vid = modalMediaStage.querySelector("video");
+      const bar = modalMediaStage.querySelector("[data-teaser-bar]");
+      const timerEl = modalMediaStage.querySelector("[data-teaser-timer]");
+      const gate = modalMediaStage.querySelector("[data-teaser-gate]");
+      const muteBtn = modalMediaStage.querySelector("[data-teaser-mute]");
+      const replayBtn = modalMediaStage.querySelector("[data-teaser-replay]");
+      const PREVIEW_LIMIT = 5;
+
+      if (vid) {
+        const showGate = () => {
+          vid.pause();
+          if (bar) bar.style.width = "100%";
+          if (timerEl) timerEl.textContent = "Prévia concluída";
+          if (gate) gate.classList.add("is-visible");
+        };
+
+        vid.addEventListener("timeupdate", () => {
+          const maxDur = Math.min(PREVIEW_LIMIT, vid.duration || PREVIEW_LIMIT);
+          const pct = Math.min(100, (vid.currentTime / maxDur) * 100);
+          if (bar) bar.style.width = `${pct}%`;
+          const remaining = Math.max(0, Math.ceil(maxDur - vid.currentTime));
+          if (timerEl && remaining > 0) timerEl.textContent = `Prévia · ${remaining}s`;
+          if (vid.currentTime >= PREVIEW_LIMIT) showGate();
+        });
+
+        vid.addEventListener("ended", showGate);
+
+        // Tap video directly to open full Drive link if gate isn't open yet
+        vid.addEventListener("click", () => {
+          if (vid.paused && gate && !gate.classList.contains("is-visible")) {
+            vid.play().catch(() => {});
+          }
+        });
+
+        if (muteBtn) {
+          muteBtn.addEventListener("click", () => {
+            vid.muted = !vid.muted;
+            muteBtn.textContent = vid.muted ? "🔇 Som" : "🔊 Som";
+          });
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            if (gate) gate.classList.remove("is-visible");
+            if (bar) bar.style.width = "0%";
+            vid.currentTime = 0;
+            vid.play().catch(() => {});
+          });
+        }
+
+        vid.play().catch(() => {
+          // If mobile blocks autoplay, show clean play/Drive gate gracefully
+          if (gate) gate.classList.add("is-visible");
+        });
+      }
+      return;
+    }
 
     if (item.type === "embed") {
       modalMediaStage.innerHTML = `
@@ -357,15 +460,24 @@
 
   function openProjectModal(index) {
     if (!modal) return;
-    lastFocusedElement = document.activeElement;
+    const wasOpen = modal.classList.contains("is-open");
+    if (!wasOpen) {
+      lastFocusedElement = document.activeElement;
+      if (window.history && typeof window.history.pushState === "function") {
+        window.history.pushState({ fabioProjectModal: true }, "");
+        pushedModalHistory = true;
+      }
+    }
     populateModal(index);
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-locked");
+    const bodyEl = modal.querySelector(".modal__body");
+    if (bodyEl) bodyEl.scrollTop = 0;
     if (modalClose) modalClose.focus();
   }
 
-  function closeProjectModal() {
+  function closeProjectModal(fromPopState) {
     if (!modal || !modal.classList.contains("is-open")) return;
     const activeVideo = modalMediaStage ? modalMediaStage.querySelector("video") : null;
     if (activeVideo) activeVideo.pause();
@@ -374,6 +486,12 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("is-locked");
+    if (!fromPopState && pushedModalHistory) {
+      pushedModalHistory = false;
+      window.history.back();
+    } else {
+      pushedModalHistory = false;
+    }
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus();
     }
@@ -382,14 +500,20 @@
   function initModalEvents() {
     if (!modal) return;
     modal.querySelectorAll("[data-modal-close]").forEach((el) => {
-      el.addEventListener("click", closeProjectModal);
+      el.addEventListener("click", () => closeProjectModal(false));
     });
     if (modalPrev) modalPrev.addEventListener("click", () => populateModal(currentModalIndex - 1));
     if (modalNext) modalNext.addEventListener("click", () => populateModal(currentModalIndex + 1));
 
+    window.addEventListener("popstate", () => {
+      if (modal.classList.contains("is-open")) {
+        closeProjectModal(true);
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (!modal.classList.contains("is-open")) return;
-      if (event.key === "Escape") closeProjectModal();
+      if (event.key === "Escape") closeProjectModal(false);
       else if (event.key === "ArrowLeft") populateModal(currentModalIndex - 1);
       else if (event.key === "ArrowRight") populateModal(currentModalIndex + 1);
     });

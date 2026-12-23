@@ -37,15 +37,15 @@ window.PORTFOLIO_PROJECTS = [
     excerpt:
       "Produção audiovisual vertical captada em 4K 10-bit S-Log3 com color grading no DaVinci Resolve e ritmo estratégico para retenção.",
     description:
-      "Reel produzido com estética cinematográfica, direção de cena e acabamento de cor no DaVinci Resolve. Pensado para elevar percepção de marca e gerar conexão imediata nos primeiros segundos.",
-    thumbnail: "https://lh3.googleusercontent.com/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk=w1000",
-    fallbackThumbnail: "./assets/foto-editorial-moda.jpg",
+      "Reel produzido com estética cinematográfica, direção de cena e acabamento de cor no DaVinci Resolve. Assista à prévia de 5 segundos acima e clique para conferir o filme completo em alta qualidade no Google Drive.",
+    thumbnail: "./assets/cine-natalia-queiroz.jpg",
     media: [
       {
-        type: "embed",
-        src: "https://drive.google.com/file/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk/preview",
-        poster: "https://lh3.googleusercontent.com/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk=w800",
-        caption: "Reel 03 · Natália Queiroz · 4K S-Log3",
+        type: "teaser",
+        src: "./assets/clips/natalia-queiroz-5s.mp4",
+        poster: "./assets/cine-natalia-queiroz.jpg",
+        driveUrl: "https://drive.google.com/file/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk/view",
+        caption: "Prévia 5s · Reel 03 Natália Queiroz",
       },
     ],
     deliverables: [
@@ -55,7 +55,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     specs: ["4K 10-Bit S-Log3", "DaVinci Resolve", "Reels 9:16", "Direção de Cena"],
     externalUrl: "https://drive.google.com/file/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk/view",
-    externalLabel: "Assistir em Tela Cheia",
+    externalLabel: "Assistir Completo no Drive",
   },
   {
     id: "cine-entrevista-marcos",
@@ -68,15 +68,15 @@ window.PORTFOLIO_PROJECTS = [
     excerpt:
       "Entrevista com iluminação controlada, captação limpa de áudio e narrativa pensada para transmitir autoridade e credibilidade.",
     description:
-      "Produção de entrevista institucional com linguagem de cinema, enquadramento equilibrado, tratamento de áudio dedicado e colorização fiel à identidade visual do projeto.",
-    thumbnail: "https://lh3.googleusercontent.com/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx=w1000",
-    fallbackThumbnail: "./assets/fabio-camera-hero.jpg",
+      "Produção de entrevista institucional com linguagem de cinema, enquadramento equilibrado, tratamento de áudio dedicado e colorização fiel à identidade visual do projeto. Veja a prévia de 5s e abra o vídeo completo no Drive.",
+    thumbnail: "./assets/cine-entrevista-marcos.jpg",
     media: [
       {
-        type: "embed",
-        src: "https://drive.google.com/file/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx/preview",
-        poster: "https://lh3.googleusercontent.com/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx=w800",
-        caption: "Entrevista Marcos · Captação & Direção",
+        type: "teaser",
+        src: "./assets/clips/entrevista-marcos-5s.mp4",
+        poster: "./assets/cine-entrevista-marcos.jpg",
+        driveUrl: "https://drive.google.com/file/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx/view",
+        caption: "Prévia 5s · Entrevista Marcos",
       },
     ],
     deliverables: [
@@ -86,7 +86,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     specs: ["4K 10-Bit S-Log3", "Entrevista", "DaVinci Resolve", "Áudio Profissional"],
     externalUrl: "https://drive.google.com/file/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx/view",
-    externalLabel: "Assistir em Tela Cheia",
+    externalLabel: "Assistir Completo no Drive",
   },
   {
     id: "cine-colecao-reels",
@@ -97,33 +97,35 @@ window.PORTFOLIO_PROJECTS = [
     title: "Coleção CINE — Reels, Casal & Depoimento",
     client: "CINE · Marcos + Ericka · Depoimento · Reel 07",
     excerpt:
-      "Seleção com 3 produções reais da pasta CINE: Reels Marcos + Ericka, Depoimento de Paciente e Reel 07 — assista todos no player.",
+      "Seleção com 3 produções reais da pasta CINE: Reels Marcos + Ericka, Depoimento de Paciente e Reel 07 — prévias de 5s com link para o Drive.",
     description:
-      "Curadoria de produções audiovisuais que mostram versatilidade entre storytelling emocional, prova social em vídeo (depoimento real) e edição comercial de alto impacto. Use as miniaturas abaixo do vídeo para alternar entre os 3 filmes.",
-    thumbnail: "https://lh3.googleusercontent.com/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4=w1000",
-    fallbackThumbnail: "./assets/fabio-bastidores.jpg",
+      "Curadoria de produções audiovisuais que mostram versatilidade entre storytelling emocional, prova social em vídeo (depoimento real) e edição comercial de alto impacto. Use as miniaturas abaixo para ver a prévia de 5s de cada vídeo e assistir completo no Drive.",
+    thumbnail: "./assets/cine-reel-07.jpg",
     media: [
       {
-        type: "embed",
-        src: "https://drive.google.com/file/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4/preview",
-        poster: "https://lh3.googleusercontent.com/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4=w600",
-        caption: "01 · Reels Marcos + Ericka",
+        type: "teaser",
+        src: "./assets/clips/reel-07-5s.mp4",
+        poster: "./assets/cine-reel-07.jpg",
+        driveUrl: "https://drive.google.com/file/d/1DQ08rdIk12xF6xr_jTCHQ4vn0nr1W53i/view",
+        caption: "01 · Reel Cinematográfico 07",
       },
       {
-        type: "embed",
-        src: "https://drive.google.com/file/d/1RfJ3BhC3Rx88-YlC9dpphCfdE6_DVUKM/preview",
-        poster: "https://lh3.googleusercontent.com/d/1RfJ3BhC3Rx88-YlC9dpphCfdE6_DVUKM=w600",
-        caption: "02 · Reels Depoimento — Paciente",
+        type: "teaser",
+        src: "./assets/clips/marcos-ericka-5s.mp4",
+        poster: "./assets/cine-marcos-ericka.jpg",
+        driveUrl: "https://drive.google.com/file/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4/view",
+        caption: "02 · Reels Marcos + Ericka",
       },
       {
-        type: "embed",
-        src: "https://drive.google.com/file/d/1DQ08rdIk12xF6xr_jTCHQ4vn0nr1W53i/preview",
-        poster: "https://lh3.googleusercontent.com/d/1DQ08rdIk12xF6xr_jTCHQ4vn0nr1W53i=w600",
-        caption: "03 · Reel Cinematográfico 07",
+        type: "teaser",
+        src: "./assets/clips/depoimento-paciente-5s.mp4",
+        poster: "./assets/cine-depoimento-paciente.jpg",
+        driveUrl: "https://drive.google.com/file/d/1RfJ3BhC3Rx88-YlC9dpphCfdE6_DVUKM/view",
+        caption: "03 · Reels Depoimento — Paciente",
       },
     ],
     deliverables: [
-      "3 vídeos completos disponíveis no player acima",
+      "3 prévias rápidas de 5s com acesso direto aos vídeos completos",
       "Narrativa adaptada para prova social e posicionamento",
       "Finalização 4K pronta para Instagram e anúncios",
     ],
@@ -321,38 +323,53 @@ window.PORTFOLIO_PROJECTS = [
     externalLabel: "Ver Galeria Completa",
   },
   {
-    id: "editorial-moda-retrato",
+    id: "editorial-moda-sara",
     category: "fotografia",
     categoryLabel: "Fotografia",
-    mediaBadge: "Editorial",
+    mediaBadge: "Moda",
     year: "2026",
-    title: "Editorial de Moda & Retratos",
-    client: "Ensaio Pessoal & Eventos",
+    title: "Editorial de Moda — Sara",
+    client: "Ensaio de Moda & Posicionamento",
     excerpt:
-      "Retratos com luz quente de recorte, direção de pose elegante e foco absoluto em nitidez e expressão natural.",
+      "Ensaio editorial de moda com direção de pose, luz quente de recorte e composição sofisticada pensada para campanhas e vitrine de marca.",
     description:
-      "Seleção de ensaios editoriais e retratos espontâneos de eventos, destacando controle fino de luz, textura natural de pele e desfoque cinematográfico.",
+      "Produção fotográfica voltada para moda e posicionamento editorial com a modelo Sara. O ensaio combina direção expressiva de pose, controle fino de luz e tratamento de cor que valoriza alfaiataria, texturas e naturalidade de pele.",
     thumbnail: "./assets/foto-editorial-moda.jpg",
     media: [
       {
         type: "image",
         src: "./assets/foto-editorial-moda.jpg",
-        caption: "Editorial de moda · Direção de pose e luz de recorte",
+        caption: "Editorial de Moda — Sara · Look 01",
       },
       {
         type: "image",
-        src: "./assets/foto-eventos-retrato.jpg",
-        caption: "Retrato espontâneo · Baixa luz e desfoque suave",
+        src: "./assets/sara-moda-1.jpg",
+        caption: "Editorial de Moda — Sara · Direção de pose",
+      },
+      {
+        type: "image",
+        src: "./assets/sara-moda-2.jpg",
+        caption: "Editorial de Moda — Sara · Luz e textura",
+      },
+      {
+        type: "image",
+        src: "./assets/sara-moda-3.jpg",
+        caption: "Editorial de Moda — Sara · Composição editorial",
+      },
+      {
+        type: "image",
+        src: "./assets/sara-moda-4.jpg",
+        caption: "Editorial de Moda — Sara · Retrato de moda",
       },
     ],
     deliverables: [
-      "Direção criativa e condução natural de pose",
-      "Tratamento editorial de cor e pele",
-      "Arquivos em alta resolução para redes e imprensa",
+      "Ensaio completo de moda com direção criativa e pose",
+      "Tratamento editorial de cor e pele em alta resolução",
+      "Galeria completa organizada no Google Drive",
     ],
-    specs: ["Fotografia Editorial", "Retratos", "Luz de Recorte", "Alta Resolução"],
-    externalUrl: "https://instagram.com/ofabiosousas",
-    externalLabel: "Ver mais no Instagram",
+    specs: ["Fotografia de Moda", "Editorial", "Luz de Recorte", "Alta Resolução"],
+    externalUrl: "https://drive.google.com/drive/folders/1jaWaZ3O9n0mHUWqeWTV7nRbZE6qIsNaJ",
+    externalLabel: "Ver Ensaio Completo no Drive",
   },
 
   /* =====================================================================
