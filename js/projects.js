@@ -400,8 +400,8 @@ window.PORTFOLIO_PROJECTS = [
       "Diagnóstico guiado de alinhamento em 6 etapas",
       "Exportação e guia prático integrado em PDF",
     ],
-    specs: ["Portal Web", "CRM Integrado", "Design Editorial", "GitHub Pages"],
-    externalUrl: "https://ofabiosousas.github.io/portal-dra-fernanda/",
+    specs: ["Portal Web", "CRM Integrado", "Design Editorial", "Vercel"],
+    externalUrl: "https://portal-dra-fernanda.vercel.app/",
     externalLabel: "Abrir Portal Online",
   },
   {
