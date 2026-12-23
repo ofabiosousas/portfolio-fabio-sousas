@@ -1378,6 +1378,7 @@ ul {
 }
 
 .modal__media-col {
+  min-width: 0;
   padding: 20px;
   background: var(--porcelain);
   border-right: 1px solid var(--border-subtle);
@@ -1447,6 +1448,7 @@ ul {
 }
 
 .modal__info-col {
+  min-width: 0;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -1596,7 +1598,7 @@ ul {
   }
 
   .modal__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .modal__media-col {
