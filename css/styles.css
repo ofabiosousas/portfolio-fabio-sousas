@@ -1360,17 +1360,28 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .hub-card__media-right,
+  .hub-card__media-right {
+    min-height: 245px;
+  }
+
+  .hub-card__media-right img {
+    object-position: center 42%;
+  }
+
   .hub-card__media-left {
-    min-height: 150px;
+    min-height: 230px;
+  }
+
+  .hub-card__media-left img {
+    object-position: center 22%;
   }
 
   .hub-card__media-fade {
-    background: linear-gradient(180deg, var(--pine) 0%, rgba(71, 84, 79, 0.35) 50%, rgba(71, 84, 79, 0.1) 100%);
+    background: linear-gradient(180deg, var(--pine) 0%, rgba(71, 84, 79, 0.45) 14%, rgba(71, 84, 79, 0) 34%);
   }
 
   .hub-card__media-fade--left {
-    background: linear-gradient(0deg, var(--white) 0%, rgba(255, 255, 255, 0.25) 55%, rgba(71, 84, 79, 0.08) 100%);
+    background: linear-gradient(0deg, var(--white) 0%, rgba(255, 255, 255, 0.35) 14%, rgba(255, 255, 255, 0) 32%);
   }
 
   .portfolio-grid {
