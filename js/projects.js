@@ -378,7 +378,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "portal-dra-fernanda",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "Portal & CRM",
     year: "2026",
     title: "Portal Estratégico & Onboarding — Dra. Fernanda",
@@ -407,7 +407,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "relatorio-store-goias",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "Dashboard",
     year: "2026",
     title: "Dashboard de Entregas — Store Goiás",
@@ -436,7 +436,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "central-aprovacao-conteudo",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "SaaS Agência",
     year: "2026",
     title: "Central de Aprovação de Conteúdo",
@@ -465,7 +465,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "diagnostico-marketing-vendas",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "App Diagnóstico",
     year: "2026",
     title: "Diagnóstico 360° de Marketing & Vendas",
@@ -494,7 +494,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "galeria-download-fotos",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "Sistema Estúdio",
     year: "2026",
     title: "Galeria & Entrega de Fotos — Estúdio",
@@ -523,7 +523,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "proposta-instituto-natalia-queiroz",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "Proposta Web",
     year: "2026",
     title: "Proposta Interativa — Instituto Natália Queiroz",
@@ -552,7 +552,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "jornada-jose-e-jo",
     category: "web-ia",
-    categoryLabel: "Sistemas Web & IA",
+    categoryLabel: "Soluções Web & IA",
     mediaBadge: "Web App",
     year: "2026",
     title: "Jornada de Estudo Bíblico: José & Jó",
