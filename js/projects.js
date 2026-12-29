@@ -1,43 +1,72 @@
 /**
  * =========================================================================
- * CONFIGURAÇÃO DE CONTATO & CATÁLOGO DE PROJETOS — FÁBIO SOUSAS
+ * CONFIGURAÇÃO EDITÁVEL & CATÁLOGO DE PROJETOS — FÁBIO SOUSA
  * =========================================================================
- * Contatos reais e projetos curados a partir da pasta "Portfólio de Fábio Sousa".
+ * Contatos reais, oferta empacotada e os 16 trabalhos reais organizados por
+ * segmento do comprador (sem alterar o número de WhatsApp nem remover projetos).
  */
 
 window.SITE_CONFIG = {
-  brandName: "Fábio Sousas",
+  brandName: "Fábio Sousa",
+  city: "Goiânia-GO",
   whatsappNumber: "5562992172744",
   whatsappDisplay: "+55 (62) 99217-2744",
   whatsappDefaultMessage:
-    "Olá Fábio! Vi seu portfólio e gostaria de conversar sobre um projeto.",
-  email: "contato@fabiosousas.com",
+    "Olá, Fábio! Quero meu diagnóstico gratuito de conteúdo. Meu Instagram é @_ e meu negócio é _.",
   instagramHandle: "@ofabiosousas",
   instagramUrl: "https://instagram.com/ofabiosousas",
+
+  // Dados comerciais editáveis (centralizados para atualização rápida)
+  oferta: {
+    vagasDiagnosticoMes: 4,
+    prazoEntregaVideos: "até 7 dias úteis",
+    rodadasAjuste: 2,
+    precoDiaConteudo: "a partir de R$ 1.200",
+    precoMensal: "a partir de R$ 2.490/mês",
+    permanenciaMinimaMensal: "3 meses",
+    precoLandingPage: "a partir de R$ 1.000",
+  },
+
+  // Mensagens específicas por intenção de clique
+  whatsappMessages: {
+    diagnostico:
+      "Olá, Fábio! Quero meu diagnóstico gratuito de conteúdo. Meu Instagram é @_ e meu negócio é _.",
+    "dia-de-conteudo":
+      "Olá, Fábio! Quero saber mais sobre o Dia de Conteúdo para a minha marca.",
+    "conteudo-trafego":
+      "Olá, Fábio! Quero saber mais sobre o pacote Conteúdo + Tráfego.",
+    "landing-page":
+      "Olá, Fábio! Quero uma landing page que vende para o meu negócio.",
+  },
 };
 
 /**
- * Tipos de mídia suportados em `media`:
- *  - { type: "image", src: "./assets/arquivo.jpg", caption: "..." }
- *  - { type: "video", src: "./assets/video.mp4", poster: "./assets/capa.jpg", caption: "..." }
- *  - { type: "embed", src: "https://drive.google.com/file/d/ID/preview", poster: "...", caption: "..." }
+ * Segmentos do comprador (filtros da vitrine):
+ *  - "marcas-pessoais"  -> Marcas pessoais
+ *  - "empresas-locais"  -> Empresas locais
+ *  - "eventos-igrejas"  -> Eventos e igrejas
+ *  - "sites-ia"         -> Sites e IA
+ *
+ * Ordem estratégica em "Todos": porta de entrada (Marcas pessoais e Empresas
+ * locais) primeiro, seguido por Sites e IA e Eventos e igrejas como prova de campo.
  */
 window.PORTFOLIO_PROJECTS = [
   /* =====================================================================
-     AUDIOVISUAL & REELS (Pasta CINE — Google Drive)
+     MARCAS PESSOAIS (3 trabalhos reais)
   ===================================================================== */
   {
     id: "cine-natalia-queiroz",
-    category: "audiovisual",
-    categoryLabel: "Audiovisual & Reels",
-    mediaBadge: "Reel 4K",
+    category: "marcas-pessoais",
+    categoryLabel: "Marcas pessoais",
+    creditLabel: "SAÚDE & ESTÉTICA • REELS • CAPTAÇÃO + EDIÇÃO",
+    mediaBadge: "Reel",
     year: "2026",
-    title: "Reels Cinematográfico — Natália Queiroz",
-    client: "CINE · Direção, Captação 4K & Pós-Produção",
+    title: "Reels Estratégico — Natália Queiroz",
+    client: "Marca Pessoal · Saúde & Estética",
     excerpt:
-      "Produção audiovisual vertical captada em 4K 10-bit S-Log3 com color grading no DaVinci Resolve e ritmo estratégico para retenção.",
+      "Vídeo vertical roteirizado e dirigido para gerar conexão rápida e chamar pacientes qualificados para conversar no WhatsApp.",
     description:
-      "Reel produzido com estética cinematográfica, direção de cena e acabamento de cor no DaVinci Resolve. Assista à prévia de 5 segundos acima e clique para conferir o filme completo em alta qualidade no Google Drive.",
+      "Reel produzido para posicionamento de marca pessoal com direção de cena, ritmo pensado para retenção nos primeiros segundos e acabamento visual limpo. Assista à prévia de 5 segundos acima e abra o vídeo completo no Google Drive.",
     thumbnail: "./assets/cine-natalia-queiroz.jpg",
     media: [
       {
@@ -49,26 +78,27 @@ window.PORTFOLIO_PROJECTS = [
       },
     ],
     deliverables: [
-      "Captação 4K 10-bit S-Log3 e direção em locação",
-      "Edição dinâmica com sound design e ritmo de retenção",
-      "Color grading autoral no DaVinci Resolve",
+      "Direção em locação e captação vertical",
+      "Edição dinâmica com ritmo focado em retenção",
+      "Finalização de cor e áudio pronta para Instagram e anúncios",
     ],
-    specs: ["4K 10-Bit S-Log3", "DaVinci Resolve", "Reels 9:16", "Direção de Cena"],
+    specs: ["Reels 9:16", "Direção de Cena", "Marca Pessoal", "Pós-produção"],
     externalUrl: "https://drive.google.com/file/d/1L7UwnFfe5uuPkrgrk-bgX3_BAxE4aBRk/view",
     externalLabel: "Assistir Completo no Drive",
   },
   {
     id: "cine-entrevista-marcos",
-    category: "audiovisual",
-    categoryLabel: "Audiovisual & Reels",
+    category: "marcas-pessoais",
+    categoryLabel: "Marcas pessoais",
+    creditLabel: "MARCA PESSOAL • ENTREVISTA • CAPTAÇÃO + EDIÇÃO",
     mediaBadge: "Entrevista",
     year: "2026",
-    title: "Entrevista Cinematográfica — Marcos",
-    client: "CINE · Storytelling & Autoridade",
+    title: "Entrevista de Autoridade — Marcos",
+    client: "Marca Pessoal · Posicionamento",
     excerpt:
-      "Entrevista com iluminação controlada, captação limpa de áudio e narrativa pensada para transmitir autoridade e credibilidade.",
+      "Entrevista conduzida para transmitir confiança, clareza de discurso e posicionamento sólido diante do público.",
     description:
-      "Produção de entrevista institucional com linguagem de cinema, enquadramento equilibrado, tratamento de áudio dedicado e colorização fiel à identidade visual do projeto. Veja a prévia de 5s e abra o vídeo completo no Drive.",
+      "Produção de entrevista com condução de fala, enquadramento limpo, áudio tratado e acabamento consistente para reforçar autoridade no perfil. Veja a prévia de 5s e abra o vídeo completo no Drive.",
     thumbnail: "./assets/cine-entrevista-marcos.jpg",
     media: [
       {
@@ -82,258 +112,25 @@ window.PORTFOLIO_PROJECTS = [
     deliverables: [
       "Direção de entrevista e desenho de luz",
       "Captação de áudio limpo e edição narrativa",
-      "Color grading no DaVinci Resolve",
+      "Finalização de cor consistente",
     ],
-    specs: ["4K 10-Bit S-Log3", "Entrevista", "DaVinci Resolve", "Áudio Profissional"],
+    specs: ["Entrevista", "Autoridade", "Áudio Tratado", "Storytelling"],
     externalUrl: "https://drive.google.com/file/d/1ndTqPi-OnG6GgYoQE67mILfVLxI5cysx/view",
     externalLabel: "Assistir Completo no Drive",
   },
   {
-    id: "cine-colecao-reels",
-    category: "audiovisual",
-    categoryLabel: "Audiovisual & Reels",
-    mediaBadge: "3 Reels",
-    year: "2026",
-    title: "Coleção CINE — Reels, Casal & Depoimento",
-    client: "CINE · Marcos + Ericka · Depoimento · Reel 07",
-    excerpt:
-      "Seleção com 3 produções reais da pasta CINE: Reels Marcos + Ericka, Depoimento de Paciente e Reel 07 — prévias de 5s com link para o Drive.",
-    description:
-      "Curadoria de produções audiovisuais que mostram versatilidade entre storytelling emocional, prova social em vídeo (depoimento real) e edição comercial de alto impacto. Use as miniaturas abaixo para ver a prévia de 5s de cada vídeo e assistir completo no Drive.",
-    thumbnail: "./assets/cine-reel-07.jpg",
-    media: [
-      {
-        type: "teaser",
-        src: "./assets/clips/reel-07-5s.mp4",
-        poster: "./assets/cine-reel-07.jpg",
-        driveUrl: "https://drive.google.com/file/d/1DQ08rdIk12xF6xr_jTCHQ4vn0nr1W53i/view",
-        caption: "01 · Reel Cinematográfico 07",
-      },
-      {
-        type: "teaser",
-        src: "./assets/clips/marcos-ericka-5s.mp4",
-        poster: "./assets/cine-marcos-ericka.jpg",
-        driveUrl: "https://drive.google.com/file/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4/view",
-        caption: "02 · Reels Marcos + Ericka",
-      },
-      {
-        type: "teaser",
-        src: "./assets/clips/depoimento-paciente-5s.mp4",
-        poster: "./assets/cine-depoimento-paciente.jpg",
-        driveUrl: "https://drive.google.com/file/d/1RfJ3BhC3Rx88-YlC9dpphCfdE6_DVUKM/view",
-        caption: "03 · Reels Depoimento — Paciente",
-      },
-    ],
-    deliverables: [
-      "3 prévias rápidas de 5s com acesso direto aos vídeos completos",
-      "Narrativa adaptada para prova social e posicionamento",
-      "Finalização 4K pronta para Instagram e anúncios",
-    ],
-    specs: ["Reels 4K", "Depoimentos", "Storytelling", "DaVinci Resolve"],
-    externalUrl: "https://drive.google.com/drive/folders/1XYkjOnjhlKbXHqUO5nxpkIJ1piOzcKrF",
-    externalLabel: "Abrir Pasta CINE no Drive",
-  },
-
-  /* =====================================================================
-     FOTOGRAFIA (Trabalhos reais — Google Drive + Ensaios)
-  ===================================================================== */
-  {
-    id: "alexandre-magnani",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Palco & Show",
-    year: "2026",
-    title: "Alexandre Magnani — Congresso JUBEG Move",
-    client: "Cobertura de Show & Palco",
-    excerpt:
-      "Cobertura fotográfica ao vivo com luz cênica quente, expressão autêntica no palco e detalhes musicais em baixa luz.",
-    description:
-      "Registro completo da apresentação de Alexandre Magnani no Congresso JUBEG Move. Fotografias com alta nitidez em baixa iluminação, valorizando emoção de palco, instrumentos e atmosfera do evento.",
-    thumbnail: "./assets/drive-magnani_2.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/drive-magnani_2.jpg",
-        caption: "Alexandre Magnani ao vivo · Luz cênica e expressão",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-magnani_1.jpg",
-        caption: "Detalhes de palco · Teclado Nord em baixa luz",
-      },
-    ],
-    deliverables: [
-      "Cobertura fotográfica completa do show ao vivo",
-      "Tratamento editorial respeitando a iluminação cênica",
-      "Galeria organizada em alta resolução no Drive",
-    ],
-    specs: ["Fotografia de Palco", "Baixa Luz", "Congresso JUBEG", "Color Grading"],
-    externalUrl: "https://drive.google.com/drive/folders/1HglepYmsw1BJWrbas8m10sTXKNh8DcR-",
-    externalLabel: "Ver Galeria Completa",
-  },
-  {
-    id: "barbearia-af",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Comercial",
-    year: "2026",
-    title: "Barbearia AF — Experiência & Making Of",
-    client: "Barbearia AF · Posicionamento & Lifestyle",
-    excerpt:
-      "Fotografia comercial e making of destacando precisão no atendimento, atmosfera masculina e identidade visual da marca.",
-    description:
-      "Cobertura fotográfica realizada na Barbearia AF unindo retratos dramáticos de making of, close-ups técnicos do corte e registros espontâneos da experiência do cliente para fortalecer redes sociais e campanhas.",
-    thumbnail: "./assets/foto-making-of-noivo.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/foto-making-of-noivo.jpg",
-        caption: "Making of · Atmosfera cinematográfica",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-barbearia_1.jpg",
-        caption: "Detalhe de precisão · Close-up de corte",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-barbearia_2.jpg",
-        caption: "Ambiente e experiência · Barbearia AF",
-      },
-    ],
-    deliverables: [
-      "Banco de imagens comercial para Instagram e anúncios",
-      "Retratos cinematográficos de making of",
-      "Tratamento de cor com contraste sóbrio e consistente",
-    ],
-    specs: ["Fotografia Comercial", "Making Of", "Lifestyle", "Sony Alpha"],
-    externalUrl: "https://drive.google.com/drive/folders/1UJHBiePqt0OkrArXXGGqOqVyHZRre1p7",
-    externalLabel: "Ver Galeria Completa",
-  },
-  {
-    id: "louvorzao-pib-atlantico",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Eventos",
-    year: "2026",
-    title: "Louvorzão — PIB Anápolis & Atlântico",
-    client: "Cobertura Fotográfica de Grandes Eventos",
-    excerpt:
-      "Registros em preto e branco e cor que capturam devoção, música ao vivo e a energia da plateia em dois grandes encontros.",
-    description:
-      "Cobertura documental dos encontros Louvorzão PIB Anápolis e Louvorzão Atlântico. Composição minimalista em P&B de alto contraste aliada a frames coloridos com profundidade de campo reduzida.",
-    thumbnail: "./assets/drive-pib_1.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/drive-pib_1.jpg",
-        caption: "Louvorzão PIB Anápolis · Retrato P&B editorial",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-pib_2.jpg",
-        caption: "Louvorzão PIB Anápolis · Detalhes musicais",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-atlantico_2.jpg",
-        caption: "Louvorzão Atlântico · Atmosfera e identidade",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-atlantico_1.jpg",
-        caption: "Louvorzão Atlântico · Retratos da plateia",
-      },
-    ],
-    deliverables: [
-      "Cobertura completa de palco, banda e público",
-      "Seleção autoral em P&B e cores cinematográficas",
-      "Entrega ágil para cobertura pós-evento nas redes",
-    ],
-    specs: ["Eventos", "Preto & Branco", "Baixa Luz", "Documental"],
-    externalUrl: "https://drive.google.com/drive/folders/1rkUZamYLlE3BiruW-STeww-bIqkInugw",
-    externalLabel: "Ver Galeria Completa",
-  },
-  {
-    id: "evangelismo-mvn",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Documental",
-    year: "2026",
-    title: "Evangelismo MVN — Fotografia Documental",
-    client: "Ação Urbana & Storytelling Visual",
-    excerpt:
-      "Fotojornalismo sensível de rua registrando encontros reais, mensagens e conexões humanas em P&B e cor.",
-    description:
-      "Cobertura documental externa acompanhando a ação Evangelismo MVN. Olhar atento ao detalhe humano e enquadramentos limpos que transformam momentos espontâneos em narrativa visual marcante.",
-    thumbnail: "./assets/drive-evangelismo_1.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/drive-evangelismo_1.jpg",
-        caption: "Evangelismo MVN · Retrato documental P&B",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-evangelismo_2.jpg",
-        caption: "Evangelismo MVN · Ação nas ruas",
-      },
-    ],
-    deliverables: [
-      "Cobertura documental externa em luz natural",
-      "Curadoria narrativa com edição P&B e cor",
-      "Galeria pronta para comunicação institucional",
-    ],
-    specs: ["Fotojornalismo", "Documental", "Luz Natural", "P&B Editorial"],
-    externalUrl: "https://drive.google.com/drive/folders/166jUcUAGjnXsU45TAOQIU_PUpdI2QjX-",
-    externalLabel: "Ver Galeria Completa",
-  },
-  {
-    id: "louvorzao-ibje",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Música",
-    year: "2026",
-    title: "Louvorzão IBJE — Palco & Público",
-    client: "Cobertura Musical & Institucional",
-    excerpt:
-      "Registros vibrantes da banda, guitarristas e participação espontânea da igreja durante o Louvorzão IBJE.",
-    description:
-      "Cobertura fotográfica completa focada na dinâmica musical e na conexão com o público, entregando imagens nítidas e consistentes para acervo e divulgação institucional.",
-    thumbnail: "./assets/drive-ibje_1.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/drive-ibje_1.jpg",
-        caption: "Louvorzão IBJE · Detalhe de palco",
-      },
-      {
-        type: "image",
-        src: "./assets/drive-ibje_2.jpg",
-        caption: "Louvorzão IBJE · Emoção do público",
-      },
-    ],
-    deliverables: [
-      "Cobertura de músicos, palco e audiência",
-      "Tratamento uniforme de cor e contraste",
-      "Galeria completa para redes sociais",
-    ],
-    specs: ["Fotografia de Eventos", "Música ao Vivo", "Retratos", "Entrega Rápida"],
-    externalUrl: "https://drive.google.com/drive/folders/1ZgeF9DE1HLbqspmeL4M5O_N-5rOvu7lW",
-    externalLabel: "Ver Galeria Completa",
-  },
-  {
     id: "editorial-moda-sara",
-    category: "fotografia",
-    categoryLabel: "Fotografia",
-    mediaBadge: "Moda",
+    category: "marcas-pessoais",
+    categoryLabel: "Marcas pessoais",
+    creditLabel: "MODA & RETRATO • EDITORIAL • DIREÇÃO + FOTOGRAFIA",
+    mediaBadge: "Editorial",
     year: "2026",
     title: "Editorial de Moda — Sara",
-    client: "Ensaio de Moda & Posicionamento",
+    client: "Marca Pessoal & Moda",
     excerpt:
-      "Ensaio editorial de moda com direção de pose, luz quente de recorte e composição sofisticada pensada para campanhas e vitrine de marca.",
+      "Ensaio editorial com direção de pose e controle de luz para elevar percepção de valor na vitrine digital.",
     description:
-      "Produção fotográfica voltada para moda e posicionamento editorial com a modelo Sara. O ensaio combina direção expressiva de pose, controle fino de luz e tratamento de cor que valoriza alfaiataria, texturas e naturalidade de pele.",
+      "Produção fotográfica voltada para moda e posicionamento editorial com a modelo Sara. Direção expressiva de pose, controle de luz e tratamento que valoriza alfaiataria, texturas e naturalidade de pele.",
     thumbnail: "./assets/foto-editorial-moda.jpg",
     media: [
       {
@@ -367,18 +164,109 @@ window.PORTFOLIO_PROJECTS = [
       "Tratamento editorial de cor e pele em alta resolução",
       "Galeria completa organizada no Google Drive",
     ],
-    specs: ["Fotografia de Moda", "Editorial", "Luz de Recorte", "Alta Resolução"],
+    specs: ["Fotografia de Moda", "Editorial", "Direção de Pose", "Alta Resolução"],
     externalUrl: "https://drive.google.com/drive/folders/1jaWaZ3O9n0mHUWqeWTV7nRbZE6qIsNaJ",
     externalLabel: "Ver Ensaio Completo no Drive",
   },
 
   /* =====================================================================
-     SISTEMAS WEB & IA (Portais, Dashboards e Apps reais criados por Fábio)
+     EMPRESAS LOCAIS (2 trabalhos reais)
+  ===================================================================== */
+  {
+    id: "barbearia-af",
+    category: "empresas-locais",
+    categoryLabel: "Empresas locais",
+    creditLabel: "BARBEARIA • GOIÂNIA • FOTOGRAFIA + TRATAMENTO",
+    mediaBadge: "Comercial",
+    year: "2026",
+    title: "Barbearia AF — Experiência & Making Of",
+    client: "Barbearia AF · Empresa Local (Goiânia)",
+    excerpt:
+      "Banco de imagens comercial destacando ambiente, precisão do atendimento e posicionamento da marca no Instagram.",
+    description:
+      "Cobertura fotográfica realizada na Barbearia AF unindo retratos de making of, close-ups técnicos do atendimento e registros espontâneos da experiência do cliente para fortalecer redes sociais e campanhas locais.",
+    thumbnail: "./assets/foto-making-of-noivo.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/foto-making-of-noivo.jpg",
+        caption: "Making of · Atmosfera de atendimento",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-barbearia_1.jpg",
+        caption: "Detalhe de precisão · Close-up de corte",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-barbearia_2.jpg",
+        caption: "Ambiente e experiência · Barbearia AF",
+      },
+    ],
+    deliverables: [
+      "Banco de imagens comercial para Instagram e anúncios",
+      "Retratos de making of e detalhes do serviço",
+      "Tratamento de cor com contraste sóbrio e consistente",
+    ],
+    specs: ["Fotografia Comercial", "Empresa Local", "Making Of", "Anúncios"],
+    externalUrl: "https://drive.google.com/drive/folders/1UJHBiePqt0OkrArXXGGqOqVyHZRre1p7",
+    externalLabel: "Ver Galeria Completa",
+  },
+  {
+    id: "cine-colecao-reels",
+    category: "empresas-locais",
+    categoryLabel: "Empresas locais",
+    creditLabel: "ESTÉTICA & SERVIÇOS • REELS • CAPTAÇÃO + EDIÇÃO",
+    mediaBadge: "3 Reels",
+    year: "2026",
+    title: "Coleção CINE — Reels Comercial & Depoimento",
+    client: "Estética & Serviços Locais · Depoimento · Reels",
+    excerpt:
+      "Seleção com 3 produções reais: depoimento de paciente para clínica, storytelling e reel comercial — prévias de 5s no player.",
+    description:
+      "Curadoria de produções audiovisuais que mostram prova social em vídeo (depoimento real de paciente), storytelling emocional e edição comercial pronta para redes e tráfego pago. Use as miniaturas abaixo para alternar entre as 3 prévias de 5s.",
+    thumbnail: "./assets/cine-reel-07.jpg",
+    media: [
+      {
+        type: "teaser",
+        src: "./assets/clips/reel-07-5s.mp4",
+        poster: "./assets/cine-reel-07.jpg",
+        driveUrl: "https://drive.google.com/file/d/1DQ08rdIk12xF6xr_jTCHQ4vn0nr1W53i/view",
+        caption: "01 · Reel Comercial 07",
+      },
+      {
+        type: "teaser",
+        src: "./assets/clips/marcos-ericka-5s.mp4",
+        poster: "./assets/cine-marcos-ericka.jpg",
+        driveUrl: "https://drive.google.com/file/d/1jsJdJYEW_BVbKNqplgEJVzqQkvHq0GB4/view",
+        caption: "02 · Reels Marcos + Ericka",
+      },
+      {
+        type: "teaser",
+        src: "./assets/clips/depoimento-paciente-5s.mp4",
+        poster: "./assets/cine-depoimento-paciente.jpg",
+        driveUrl: "https://drive.google.com/file/d/1RfJ3BhC3Rx88-YlC9dpphCfdE6_DVUKM/view",
+        caption: "03 · Reels Depoimento — Paciente",
+      },
+    ],
+    deliverables: [
+      "3 prévias rápidas de 5s com acesso direto aos vídeos completos",
+      "Narrativa adaptada para prova social e posicionamento",
+      "Finalização pronta para Instagram e anúncios",
+    ],
+    specs: ["Reels", "Depoimentos", "Prova Social", "Anúncios"],
+    externalUrl: "https://drive.google.com/drive/folders/1XYkjOnjhlKbXHqUO5nxpkIJ1piOzcKrF",
+    externalLabel: "Abrir Pasta CINE no Drive",
+  },
+
+  /* =====================================================================
+     SITES E IA (7 projetos reais criados por Fábio)
   ===================================================================== */
   {
     id: "portal-dra-fernanda",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "BIOMEDICINA ESTÉTICA • PORTAL WEB + CRM",
     mediaBadge: "Portal & CRM",
     year: "2026",
     title: "Portal Estratégico & Onboarding — Dra. Fernanda",
@@ -386,7 +274,7 @@ window.PORTFOLIO_PROJECTS = [
     excerpt:
       "Portal completo de onboarding e gestão com calendário editorial, playbook, CRM de leads, diagnóstico em 6 etapas e guia em PDF.",
     description:
-      "Sistema web exclusivo desenvolvido com estética editorial clean para centralizar toda a operação estratégica da Dra. Fernanda: fluxo de trabalho, calendário interativo, playbook de conteúdo, contrato & financeiro, CRM de leads e diagnóstico de alinhamento em 6 passos.",
+      "Sistema web exclusivo desenvolvido com estética editorial limpa para centralizar toda a operação estratégica da Dra. Fernanda: fluxo de trabalho, calendário interativo, playbook de conteúdo, contrato, CRM de leads e diagnóstico de alinhamento em 6 passos.",
     thumbnail: "./assets/web-portal-fernanda.jpg",
     media: [
       {
@@ -406,16 +294,17 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "relatorio-store-goias",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "EMPRESA LOCAL • DASHBOARD + RELATÓRIO PDF",
     mediaBadge: "Dashboard",
     year: "2026",
     title: "Dashboard de Entregas — Store Goiás",
-    client: "Store Goiás × Gênese Digital",
+    client: "Store Goiás · Empresa Local",
     excerpt:
-      "Relatório executivo interativo com indicadores de entregas (KPIs animados), moodboard visual, vitrine 3D e exportação em PDF.",
+      "Relatório executivo interativo com indicadores de entregas, moodboard visual, vitrine 3D e exportação em PDF.",
     description:
-      "Painel web de prestação de contas e resultados criado para a Store Goiás. Consolida o ciclo de implantação em 18 dias, contadores de entregas (Stories, Vídeo Feed, visitas presenciais e fotos de produtos), moodboard e próximos passos com geração de PDF.",
+      "Painel web de prestação de contas criado para a Store Goiás. Consolida o ciclo de implantação em 18 dias, contadores de entregas (Stories, Vídeo Feed, visitas presenciais e fotos de produtos), moodboard e próximos passos com geração de PDF.",
     thumbnail: "./assets/web-relatorio-goias.jpg",
     media: [
       {
@@ -429,51 +318,53 @@ window.PORTFOLIO_PROJECTS = [
       "Seções de Moodboard, Fechamento e Próximos Passos",
       "Botão nativo de exportação para PDF",
     ],
-    specs: ["Dashboard Web", "KPIs Animados", "Exportação PDF", "UI Responsiva"],
+    specs: ["Dashboard Web", "KPIs", "Exportação PDF", "UI Responsiva"],
     externalUrl: "https://ofabiosousas.github.io/relatorio-store-goias/",
     externalLabel: "Abrir Dashboard Online",
   },
   {
-    id: "central-aprovacao-conteudo",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
-    mediaBadge: "SaaS Agência",
+    id: "proposta-instituto-natalia-queiroz",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "SAÚDE & ESTÉTICA • GOIÂNIA • PROPOSTA WEB",
+    mediaBadge: "Proposta Web",
     year: "2026",
-    title: "Central de Aprovação de Conteúdo",
-    client: "Gênese Digital · Sistema Web Interno",
+    title: "Proposta Interativa — Instituto Natália Queiroz",
+    client: "Setor Sul, Goiânia · Saúde & Estética",
     excerpt:
-      "Aplicação web estilo SaaS com modo Agência e modo Cliente para montar grades de conteúdo, roteiros e gerar links de aprovação.",
+      "Proposta comercial web interativa com arquitetura de parceria, diagnóstico, operação e botão de aprovação direta.",
     description:
-      "Ferramenta web desenvolvida para eliminar aprovações desorganizadas no WhatsApp. Permite criar grades semanais/mensais com data, formato, tema e roteiro, salvar automaticamente e gerar um link direto na visão do cliente para aprovação rápida.",
-    thumbnail: "./assets/web-central-aprovacao.jpg",
+      "Experiência digital construída sob medida para apresentar a arquitetura estratégica da Dra. Natália Queiroz e do Instituto Natália Queiroz. Substitui PDFs estáticos por uma apresentação interativa com exportação em PDF e aprovação imediata.",
+    thumbnail: "./assets/web-proposta-natalia.jpg",
     media: [
       {
         type: "image",
-        src: "./assets/web-central-aprovacao.jpg",
-        caption: "Central de Aprovação · Modo Agência & Visão do Cliente",
+        src: "./assets/web-proposta-natalia.jpg",
+        caption: "Proposta Comercial Interativa · Instituto Natália Queiroz",
       },
     ],
     deliverables: [
-      "Construtor modular de grades de conteúdo e roteiros",
-      "Alternância instantânea entre Modo Agência e Modo Cliente",
-      "Geração e cópia rápida de link compartilhável",
+      "Apresentação web interativa com navegação por seções",
+      "Design editorial de alto padrão",
+      "Botão de aprovação de parceria e salvamento em PDF",
     ],
-    specs: ["Sistema Web SaaS", "Dark UI", "Fluxo de Aprovação", "Produtividade & IA"],
-    externalUrl: "",
-    externalLabel: "",
+    specs: ["Proposta Interativa", "Design Editorial", "Exportação PDF", "GitHub Pages"],
+    externalUrl: "https://ofabiosousas.github.io/proposta-instituto-natalia-queiroz/",
+    externalLabel: "Ver Proposta Online",
   },
   {
     id: "diagnostico-marketing-vendas",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "CAPTAÇÃO DE LEADS • APP DIAGNÓSTICO",
     mediaBadge: "App Diagnóstico",
     year: "2026",
     title: "Diagnóstico 360° de Marketing & Vendas",
-    client: "Gênese Digital · Captação Inteligente",
+    client: "Captação Inteligente de Leads",
     excerpt:
-      "Aplicação interativa de diagnóstico em 2 minutos que avalia 4 pilares do Instagram, aponta gargalos prioritários e gera plano de ação.",
+      "Aplicação interativa de diagnóstico em 2 minutos que avalia 4 pilares do Instagram, aponta gargalos e direciona ao WhatsApp.",
     description:
-      "Funil interativo de qualificação desenvolvido para converter visitantes em leads qualificados. Em 2 minutos o empresário responde ao diagnóstico, recebe a leitura dos 4 pilares comerciais, identifica os 2 maiores gargalos e recebe 3 ações imediatas.",
+      "Funil interativo de qualificação desenvolvido para transformar visitantes em conversas qualificadas. Em 2 minutos o empresário responde ao diagnóstico, recebe a leitura dos 4 pilares comerciais e identifica ações imediatas.",
     thumbnail: "./assets/web-diagnostico-mkt.jpg",
     media: [
       {
@@ -487,20 +378,51 @@ window.PORTFOLIO_PROJECTS = [
       "Cálculo automático de gargalos e recomendações práticas",
       "Integração direta para agendamento no WhatsApp",
     ],
-    specs: ["App Interativo", "Funil de Leads", "Estratégia Digital", "Alta Conversão"],
+    specs: ["App Interativo", "Funil de Leads", "WhatsApp", "Conversão"],
     externalUrl: "https://ofabiosousas.github.io/diagnostico-marketing/",
     externalLabel: "Testar Diagnóstico Online",
   },
   {
+    id: "central-aprovacao-conteudo",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "OPERAÇÃO DE CONTEÚDO • SISTEMA WEB",
+    mediaBadge: "Sistema Web",
+    year: "2026",
+    title: "Central de Aprovação de Conteúdo",
+    client: "Operação de Conteúdo · Modo Agência e Cliente",
+    excerpt:
+      "Aplicação web para montar grades de conteúdo, roteiros e gerar links diretos de aprovação para o cliente.",
+    description:
+      "Ferramenta web desenvolvida para eliminar aprovações desorganizadas no WhatsApp. Permite criar grades semanais ou mensais com data, formato, tema e roteiro, salvar automaticamente e gerar um link direto na visão do cliente.",
+    thumbnail: "./assets/web-central-aprovacao.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/web-central-aprovacao.jpg",
+        caption: "Central de Aprovação · Modo Agência & Visão do Cliente",
+      },
+    ],
+    deliverables: [
+      "Construtor modular de grades de conteúdo e roteiros",
+      "Alternância instantânea entre Modo Agência e Modo Cliente",
+      "Geração e cópia rápida de link compartilhável",
+    ],
+    specs: ["Sistema Web", "Fluxo de Aprovação", "Produtividade", "IA"],
+    externalUrl: "",
+    externalLabel: "",
+  },
+  {
     id: "galeria-download-fotos",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "ENTREGA FOTOGRÁFICA • SISTEMA WEB",
     mediaBadge: "Sistema Estúdio",
     year: "2026",
     title: "Galeria & Entrega de Fotos — Estúdio",
-    client: "Gênese Digital · Plataforma para Clientes",
+    client: "Plataforma de Entrega para Clientes",
     excerpt:
-      "Sistema web próprio de entrega de ensaios fotográficos com proteção por senha, importação em lote de links e download organizado.",
+      "Sistema web próprio de entrega de ensaios fotográficos com proteção por senha, importação em lote e download organizado.",
     description:
       "Plataforma criada para elevar a experiência de entrega fotográfica. No modo estúdio, permite configurar nome do cliente, mensagem de boas-vindas, senha opcional e colar links em lote; no modo cliente, exibe uma galeria limpa pronta para visualização e download.",
     thumbnail: "./assets/web-galeria-fotos.jpg",
@@ -521,46 +443,18 @@ window.PORTFOLIO_PROJECTS = [
     externalLabel: "Abrir Sistema Online",
   },
   {
-    id: "proposta-instituto-natalia-queiroz",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
-    mediaBadge: "Proposta Web",
-    year: "2026",
-    title: "Proposta Interativa — Instituto Natália Queiroz",
-    client: "Posicionamento 2027 · Setor Sul, Goiânia",
-    excerpt:
-      "Proposta comercial web de alto padrão com arquitetura de parceria, diagnóstico, operação, investimento e botão de aprovação direta.",
-    description:
-      "Experiência digital construída sob medida para apresentar a arquitetura estratégica 2027 da Dra. Natália Queiroz e do Instituto Natália Queiroz. Substitui PDFs estáticos por uma apresentação interativa com exportação em PDF e aprovação imediata.",
-    thumbnail: "./assets/web-proposta-natalia.jpg",
-    media: [
-      {
-        type: "image",
-        src: "./assets/web-proposta-natalia.jpg",
-        caption: "Proposta Comercial Interativa · Instituto Natália Queiroz",
-      },
-    ],
-    deliverables: [
-      "Apresentação web interativa com navegação por seções",
-      "Design editorial de alto padrão (Biomecânica & Estética)",
-      "Botão de aprovação de parceria e salvamento em PDF",
-    ],
-    specs: ["Proposta Interativa", "Design de Luxo", "Exportação PDF", "GitHub Pages"],
-    externalUrl: "https://ofabiosousas.github.io/proposta-instituto-natalia-queiroz/",
-    externalLabel: "Ver Proposta Online",
-  },
-  {
     id: "jornada-jose-e-jo",
-    category: "web-ia",
-    categoryLabel: "Soluções Web & IA",
+    category: "sites-ia",
+    categoryLabel: "Sites e IA",
+    creditLabel: "ESTUDO BÍBLICO • WEB APP INTERATIVO",
     mediaBadge: "Web App",
     year: "2026",
     title: "Jornada de Estudo Bíblico: José & Jó",
     client: "Aplicação Web Interativa · 20 Dias",
     excerpt:
-      "Caderno digital de estudo bíblico em 20 dias com trilhas independentes (Homem e Mulher Cristã), temas claro/escuro, checklist diário e caderno de reflexão.",
+      "Caderno digital de estudo bíblico em 20 dias com trilhas independentes, temas claro/escuro, checklist diário e caderno de reflexão.",
     description:
-      "Aplicação web editorial desenvolvida com experiência de leitura imersiva e salvamento local de progresso. Conta com trilhas personalizadas (Homem Cristão em dourado e Mulher Cristã em rosé), alternância entre modo escuro e claro, comentários aplicados e caderno de anotações pessoais.",
+      "Aplicação web editorial desenvolvida com experiência de leitura imersiva e salvamento local de progresso. Conta com trilhas personalizadas, alternância entre modo escuro e claro, comentários aplicados e caderno de anotações pessoais.",
     thumbnail: "./assets/web-jornada-jose-jo.jpg",
     media: [
       {
@@ -577,5 +471,159 @@ window.PORTFOLIO_PROJECTS = [
     specs: ["Web App Interativo", "Multi-Temas", "LocalStorage", "Vercel"],
     externalUrl: "https://jornada-jose-e-jo.vercel.app/",
     externalLabel: "Acessar Aplicação Online",
+  },
+
+  /* =====================================================================
+     EVENTOS E IGREJAS (4 trabalhos reais — Prova de campo)
+  ===================================================================== */
+  {
+    id: "alexandre-magnani",
+    category: "eventos-igrejas",
+    categoryLabel: "Eventos e igrejas",
+    creditLabel: "PALCO & SHOW • COBERTURA FOTOGRÁFICA",
+    mediaBadge: "Palco & Show",
+    year: "2026",
+    title: "Alexandre Magnani — Congresso JUBEG Move",
+    client: "Cobertura de Show & Palco",
+    excerpt:
+      "Cobertura fotográfica ao vivo com luz cênica quente, expressão autêntica no palco e detalhes musicais em baixa luz.",
+    description:
+      "Registro completo da apresentação de Alexandre Magnani no Congresso JUBEG Move. Fotografias com alta nitidez em baixa iluminação, valorizando emoção de palco, instrumentos e atmosfera do evento.",
+    thumbnail: "./assets/drive-magnani_2.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/drive-magnani_2.jpg",
+        caption: "Alexandre Magnani ao vivo · Luz cênica e expressão",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-magnani_1.jpg",
+        caption: "Detalhes de palco · Teclado em baixa luz",
+      },
+    ],
+    deliverables: [
+      "Cobertura fotográfica completa do show ao vivo",
+      "Tratamento editorial respeitando a iluminação cênica",
+      "Galeria organizada em alta resolução no Drive",
+    ],
+    specs: ["Fotografia de Palco", "Baixa Luz", "Congresso JUBEG", "Pós-produção"],
+    externalUrl: "https://drive.google.com/drive/folders/1HglepYmsw1BJWrbas8m10sTXKNh8DcR-",
+    externalLabel: "Ver Galeria Completa",
+  },
+  {
+    id: "louvorzao-pib-atlantico",
+    category: "eventos-igrejas",
+    categoryLabel: "Eventos e igrejas",
+    creditLabel: "EVENTOS • ANÁPOLIS & ATLÂNTICO • FOTOGRAFIA",
+    mediaBadge: "Eventos",
+    year: "2026",
+    title: "Louvorzão — PIB Anápolis & Atlântico",
+    client: "Cobertura Fotográfica de Grandes Eventos",
+    excerpt:
+      "Registros em preto e branco e cor que capturam música ao vivo e a energia da plateia em dois grandes encontros.",
+    description:
+      "Cobertura documental dos encontros Louvorzão PIB Anápolis e Louvorzão Atlântico. Composição minimalista em P&B de alto contraste aliada a frames coloridos com foco na emoção real.",
+    thumbnail: "./assets/drive-pib_1.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/drive-pib_1.jpg",
+        caption: "Louvorzão PIB Anápolis · Retrato P&B editorial",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-pib_2.jpg",
+        caption: "Louvorzão PIB Anápolis · Detalhes musicais",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-atlantico_2.jpg",
+        caption: "Louvorzão Atlântico · Atmosfera e identidade",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-atlantico_1.jpg",
+        caption: "Louvorzão Atlântico · Retratos da plateia",
+      },
+    ],
+    deliverables: [
+      "Cobertura completa de palco, banda e público",
+      "Seleção autoral em P&B e cores consistentes",
+      "Entrega ágil para cobertura pós-evento nas redes",
+    ],
+    specs: ["Eventos", "Preto & Branco", "Baixa Luz", "Documental"],
+    externalUrl: "https://drive.google.com/drive/folders/1rkUZamYLlE3BiruW-STeww-bIqkInugw",
+    externalLabel: "Ver Galeria Completa",
+  },
+  {
+    id: "evangelismo-mvn",
+    category: "eventos-igrejas",
+    categoryLabel: "Eventos e igrejas",
+    creditLabel: "AÇÃO URBANA • FOTOGRAFIA DOCUMENTAL",
+    mediaBadge: "Documental",
+    year: "2026",
+    title: "Evangelismo MVN — Fotografia Documental",
+    client: "Ação Urbana & Storytelling Visual",
+    excerpt:
+      "Fotojornalismo sensível de rua registrando encontros reais, mensagens e conexões humanas em P&B e cor.",
+    description:
+      "Cobertura documental externa acompanhando a ação Evangelismo MVN. Olhar atento ao detalhe humano e enquadramentos limpos que transformam momentos espontâneos em narrativa visual marcante.",
+    thumbnail: "./assets/drive-evangelismo_1.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/drive-evangelismo_1.jpg",
+        caption: "Evangelismo MVN · Retrato documental P&B",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-evangelismo_2.jpg",
+        caption: "Evangelismo MVN · Ação nas ruas",
+      },
+    ],
+    deliverables: [
+      "Cobertura documental externa em luz natural",
+      "Curadoria narrativa com edição P&B e cor",
+      "Galeria pronta para comunicação institucional",
+    ],
+    specs: ["Fotojornalismo", "Documental", "Luz Natural", "P&B Editorial"],
+    externalUrl: "https://drive.google.com/drive/folders/166jUcUAGjnXsU45TAOQIU_PUpdI2QjX-",
+    externalLabel: "Ver Galeria Completa",
+  },
+  {
+    id: "louvorzao-ibje",
+    category: "eventos-igrejas",
+    categoryLabel: "Eventos e igrejas",
+    creditLabel: "MÚSICA & IGREJA • COBERTURA FOTOGRÁFICA",
+    mediaBadge: "Música",
+    year: "2026",
+    title: "Louvorzão IBJE — Palco & Público",
+    client: "Cobertura Musical & Institucional",
+    excerpt:
+      "Registros vibrantes da banda, músicos e participação espontânea da igreja durante o Louvorzão IBJE.",
+    description:
+      "Cobertura fotográfica completa focada na dinâmica musical e na conexão com o público, entregando imagens nítidas e consistentes para acervo e divulgação institucional.",
+    thumbnail: "./assets/drive-ibje_1.jpg",
+    media: [
+      {
+        type: "image",
+        src: "./assets/drive-ibje_1.jpg",
+        caption: "Louvorzão IBJE · Detalhe de palco",
+      },
+      {
+        type: "image",
+        src: "./assets/drive-ibje_2.jpg",
+        caption: "Louvorzão IBJE · Emoção do público",
+      },
+    ],
+    deliverables: [
+      "Cobertura de músicos, palco e audiência",
+      "Tratamento uniforme de cor e contraste",
+      "Galeria completa para redes sociais",
+    ],
+    specs: ["Fotografia de Eventos", "Música ao Vivo", "Retratos", "Entrega Rápida"],
+    externalUrl: "https://drive.google.com/drive/folders/1ZgeF9DE1HLbqspmeL4M5O_N-5rOvu7lW",
+    externalLabel: "Ver Galeria Completa",
   },
 ];

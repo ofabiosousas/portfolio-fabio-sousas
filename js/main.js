@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * FÁBIO SOUSAS — HUB INTERATIVO, FILTROS DE PORTFÓLIO E MODAL
+ * FÁBIO SOUSA — PÁGINA DE VENDAS, UTM/RASTREAMENTO, FILTROS & MODAL
  * =========================================================================
  */
 
@@ -14,6 +14,14 @@
 
   const navbar = document.getElementById("navbar");
   const portfolioGrid = document.getElementById("portfolioGrid");
+  const portfolioMoreWrap = document.getElementById("portfolioMoreWrap");
+  const portfolioMoreBtn = document.getElementById("portfolioMoreBtn");
+  const creditPreviewBtn = document.getElementById("creditPreviewBtn");
+  const creditPreviewImg = document.getElementById("creditPreviewImg");
+  const creditPreviewCredit = document.getElementById("creditPreviewCredit");
+  const creditPreviewTitle = document.getElementById("creditPreviewTitle");
+  const mobileStickyCta = document.getElementById("mobileStickyCta");
+  const heroActions = document.getElementById("heroActions");
   const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
   const navLinks = Array.from(document.querySelectorAll(".nav__link"));
 
@@ -26,7 +34,9 @@
   const modalTitle = document.getElementById("modalTitle");
   const modalClient = document.getElementById("modalClient");
   const modalDescription = document.getElementById("modalDescription");
+  const modalDeliverablesBlock = document.getElementById("modalDeliverablesBlock");
   const modalDeliverables = document.getElementById("modalDeliverables");
+  const modalSpecsBlock = document.getElementById("modalSpecsBlock");
   const modalSpecs = document.getElementById("modalSpecs");
   const modalExternalLink = document.getElementById("modalExternalLink");
   const modalExternalLabel = document.getElementById("modalExternalLabel");
@@ -36,16 +46,105 @@
   const modalNext = document.getElementById("modalNext");
   const modalClose = document.getElementById("modalClose");
 
+  // Em "Todos", exibe inicialmente os 5 trabalhos de Marcas pessoais e Empresas locais (não Sites/IA)
+  const INITIAL_ALL_LIMIT = 5;
   let activeFilter = "all";
+  let showAllProjects = false;
   let filteredProjects = [...projects];
+  let previewProjectIndex = 0;
   let currentModalIndex = 0;
   let lastFocusedElement = null;
   let pushedModalHistory = false;
 
+  /* -----------------------------------------------------------------------
+     1. Leitura de UTMs & Rastreamento de Cliques
+  ----------------------------------------------------------------------- */
+  function readUtmParams() {
+    const params = new URLSearchParams(window.location.search || "");
+    const clean = (key) => (params.get(key) || "").trim();
+    return {
+      source: clean("utm_source"),
+      medium: clean("utm_medium"),
+      campaign: clean("utm_campaign"),
+    };
+  }
+
+  const utm = readUtmParams();
+
+  function appendOriginToMessage(baseMessage) {
+    const msg = String(baseMessage || "").trim();
+    if (!utm.source) return msg;
+    if (/Vim pelo/i.test(msg) || /\(Origem:/i.test(msg)) return msg;
+
+    if (utm.source.toLowerCase() === "instagram") {
+      return `${msg} (Vim pelo Instagram)`;
+    }
+    return `${msg} (Origem: ${utm.source})`;
+  }
+
   function buildWhatsAppUrl(customMessage) {
     const phone = (config.whatsappNumber || "5562992172744").replace(/\D/g, "");
-    const message = customMessage || config.whatsappDefaultMessage || "";
-    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    const base = customMessage || config.whatsappDefaultMessage || "";
+    const finalMessage = appendOriginToMessage(base);
+    return `https://wa.me/${phone}?text=${encodeURIComponent(finalMessage)}`;
+  }
+
+  /**
+   * Despacha eventos de clique para ferramentas de analytics já presentes na página.
+   * TODO: Nenhuma ferramenta de analytics está instalada neste projeto estático.
+   * Para ativar em produção, conecte no <head> do index.html:
+   *  - GA4 (gtag.js) ou Google Tag Manager (dataLayer); e/ou
+   *  - Vercel Web Analytics (/_vercel/insights/script.js — expõe window.va;
+   *    em projetos com bundler usando `@vercel/analytics`, chamar `track(eventName, payload)`).
+   */
+  function dispatchAnalyticsEvent(eventName, payload) {
+    // Google Analytics 4 (gtag)
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    }
+
+    // Google Tag Manager (dataLayer)
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: eventName,
+        ...payload,
+      });
+    }
+
+    // Vercel Analytics (script estático window.va ou track exposto em window.vercelAnalyticsTrack)
+    if (typeof window.va === "function") {
+      window.va("event", {
+        name: eventName,
+        data: payload,
+      });
+    } else if (typeof window.vercelAnalyticsTrack === "function") {
+      window.vercelAnalyticsTrack(eventName, payload);
+    }
+  }
+
+  function trackWhatsAppClick(ctaPosition, pacote) {
+    const payload = {
+      posicao_botao: ctaPosition || "desconhecido",
+      origem: utm.source || "direto",
+    };
+
+    if (pacote) payload.pacote = pacote;
+    if (utm.medium) payload.utm_medium = utm.medium;
+    if (utm.campaign) payload.utm_campaign = utm.campaign;
+
+    dispatchAnalyticsEvent("clique_whatsapp", payload);
+  }
+
+  function trackInstagramClick(ctaPosition) {
+    const payload = {
+      posicao_botao: ctaPosition || "instagram",
+      origem: utm.source || "direto",
+    };
+
+    if (utm.medium) payload.utm_medium = utm.medium;
+    if (utm.campaign) payload.utm_campaign = utm.campaign;
+
+    dispatchAnalyticsEvent("clique_instagram", payload);
   }
 
   function escapeHtml(str) {
@@ -58,19 +157,56 @@
   }
 
   /* -----------------------------------------------------------------------
-     1. Contact Links & Year
+     2. Inicialização dos CTAs de WhatsApp, Oferta Editável e Contatos
   ----------------------------------------------------------------------- */
-  function initContactLinks() {
-    const waUrl = buildWhatsAppUrl();
-    document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
-      link.setAttribute("href", waUrl);
+  function initOfferAndContactLinks() {
+    const messages = config.whatsappMessages || {};
+
+    document.querySelectorAll(".js-wa-cta").forEach((link) => {
+      const initialCta = link.getAttribute("data-cta") || "";
+      const initialPacote = link.getAttribute("data-pacote") || "";
+
+      // O botão dentro do modal ("projeto") é atualizado dinamicamente por projeto
+      if (initialCta !== "projeto") {
+        const msg = messages[initialPacote] || config.whatsappDefaultMessage;
+        link.setAttribute("href", buildWhatsAppUrl(msg));
+      }
+
+      // Lê data-cta e data-pacote no momento do clique (suporta atualização dinâmica do modal)
+      link.addEventListener("click", () => {
+        const currentCta = link.getAttribute("data-cta") || "";
+        const currentPacote = link.getAttribute("data-pacote") || "";
+        trackWhatsAppClick(currentCta, currentPacote);
+      });
     });
 
-    if (config.instagramUrl) {
-      document.querySelectorAll(".js-instagram-link").forEach((link) => {
-        link.setAttribute("href", config.instagramUrl);
+    // Sincroniza preços editáveis a partir de SITE_CONFIG.oferta
+    const oferta = config.oferta || {};
+    if (oferta.precoDiaConteudo) {
+      document.querySelectorAll(".js-price-dia").forEach((el) => {
+        el.textContent = oferta.precoDiaConteudo;
       });
     }
+    if (oferta.precoMensal) {
+      document.querySelectorAll(".js-price-mensal").forEach((el) => {
+        el.textContent = oferta.precoMensal;
+      });
+    }
+    if (oferta.precoLandingPage) {
+      document.querySelectorAll(".js-price-lp").forEach((el) => {
+        el.textContent = oferta.precoLandingPage;
+      });
+    }
+
+    document.querySelectorAll(".js-instagram-link").forEach((link) => {
+      if (config.instagramUrl) {
+        link.setAttribute("href", config.instagramUrl);
+      }
+      link.addEventListener("click", () => {
+        const ctaPosition = link.getAttribute("data-cta") || "instagram";
+        trackInstagramClick(ctaPosition);
+      });
+    });
 
     if (config.instagramHandle) {
       document.querySelectorAll(".js-instagram-handle").forEach((el) => {
@@ -83,7 +219,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     2. Navbar Scroll State & Active Section
+     3. Navbar Scroll State & Active Section
   ----------------------------------------------------------------------- */
   function initNavigation() {
     const onScroll = () => {
@@ -96,7 +232,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const sections = ["especialidades", "bastidores", "projetos", "contato"]
+    const sections = ["como-funciona", "pacotes", "projetos", "duvidas"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -107,7 +243,10 @@
             if (entry.isIntersecting) {
               const id = entry.target.id;
               navLinks.forEach((link) => {
-                link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+                link.classList.toggle(
+                  "is-active",
+                  link.getAttribute("href") === `#${id}`
+                );
               });
             }
           });
@@ -116,23 +255,65 @@
       );
       sections.forEach((sec) => observer.observe(sec));
     }
+
+    // Exibe a barra fixa mobile somente após o visitante passar pelo CTA do Hero
+    if (mobileStickyCta) {
+      if ("IntersectionObserver" in window && heroActions) {
+        const heroObserver = new IntersectionObserver(
+          (entries) => {
+            const heroVisible = entries[0]?.isIntersecting ?? true;
+            mobileStickyCta.classList.toggle("is-visible", !heroVisible);
+          },
+          { threshold: 0.1 }
+        );
+        heroObserver.observe(heroActions);
+      } else {
+        mobileStickyCta.classList.add("is-visible");
+      }
+    }
   }
 
   /* -----------------------------------------------------------------------
-     3. Portfolio Counters, Filtering & Compact Visual Grid
+     4. Portfólio — Contadores & Filtros por Segmento do Comprador
   ----------------------------------------------------------------------- */
   function updateCategoryCounts() {
     const counts = {
       all: projects.length,
-      audiovisual: projects.filter((p) => p.category === "audiovisual").length,
-      fotografia: projects.filter((p) => p.category === "fotografia").length,
-      "web-ia": projects.filter((p) => p.category === "web-ia").length,
+      "marcas-pessoais": projects.filter((p) => p.category === "marcas-pessoais").length,
+      "empresas-locais": projects.filter((p) => p.category === "empresas-locais").length,
+      "eventos-igrejas": projects.filter((p) => p.category === "eventos-igrejas").length,
+      "sites-ia": projects.filter((p) => p.category === "sites-ia").length,
     };
 
     Object.entries(counts).forEach(([key, value]) => {
       const el = document.querySelector(`[data-count="${key}"]`);
       if (el) el.textContent = String(value);
     });
+  }
+
+  function updateCreditPreview(index) {
+    const project = filteredProjects[index];
+    if (!project) return;
+    previewProjectIndex = index;
+    if (creditPreviewImg) {
+      creditPreviewImg.src = project.thumbnail;
+      creditPreviewImg.alt = `${project.title} — ${project.categoryLabel}`;
+    }
+    if (creditPreviewCredit) {
+      creditPreviewCredit.textContent =
+        project.creditLabel || `${project.categoryLabel} • ${project.year}`;
+    }
+    if (creditPreviewTitle) {
+      creditPreviewTitle.textContent = project.title;
+    }
+    if (portfolioGrid) {
+      portfolioGrid.querySelectorAll(".credit-row").forEach((row) => {
+        row.classList.toggle(
+          "is-previewed",
+          Number(row.getAttribute("data-project-index")) === index
+        );
+      });
+    }
   }
 
   function renderPortfolio(filter) {
@@ -144,60 +325,80 @@
         ? [...projects]
         : projects.filter((project) => project.category === filter);
 
-    portfolioGrid.innerHTML = filteredProjects
+    const shouldCollapseAll =
+      filter === "all" &&
+      !showAllProjects &&
+      filteredProjects.length > INITIAL_ALL_LIMIT;
+
+    const visibleProjects = shouldCollapseAll
+      ? filteredProjects.slice(0, INITIAL_ALL_LIMIT)
+      : filteredProjects;
+
+    portfolioGrid.innerHTML = visibleProjects
       .map((project, index) => {
         const hasVideo = (project.media || []).some(
           (m) => m.type === "video" || m.type === "embed" || m.type === "teaser"
         );
-        const fallbackAttr = project.fallbackThumbnail
-          ? `onerror="this.onerror=null;this.src='${escapeHtml(project.fallbackThumbnail)}';"`
-          : "";
+        const creditText =
+          project.creditLabel || `${project.categoryLabel} • ${project.year}`;
+        const rowNum = String(index + 1).padStart(2, "0");
         return `
           <article
-            class="project-card"
+            class="credit-row${index === 0 ? " is-previewed" : ""}"
             tabindex="0"
             role="button"
-            aria-label="Abrir projeto ${escapeHtml(project.title)}"
+            aria-label="Abrir detalhes do trabalho ${escapeHtml(project.title)}"
             data-project-index="${index}"
-            style="animation-delay: ${index * 45}ms"
           >
-            <div class="project-card__media">
+            <div class="credit-row__mobile-still">
               <img
-                class="project-card__img"
                 src="${escapeHtml(project.thumbnail)}"
-                ${fallbackAttr}
-                alt="${escapeHtml(project.title)}"
+                alt="${escapeHtml(project.title)} — ${escapeHtml(project.categoryLabel)}"
                 loading="lazy"
                 width="640"
                 height="400"
               />
-              <div class="project-card__scrim">
-                <div class="project-card__top">
-                  <span class="badge badge--accent">${hasVideo ? "▶ " : ""}${escapeHtml(project.mediaBadge || project.categoryLabel)}</span>
-                  <span class="project-card__open" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                      <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </div>
+            </div>
+
+            <div class="credit-row__main">
+              <div class="credit-row__meta">
+                <span class="credit-row__num">${rowNum}</span>
+                <span class="credit-row__credit">${escapeHtml(creditText)}</span>
+                <span class="credit-row__year">${hasVideo ? "REEL · " : ""}${escapeHtml(project.year)}</span>
               </div>
+              <h3 class="credit-row__title">${escapeHtml(project.title)}</h3>
+              ${project.excerpt ? `<p class="credit-row__excerpt">${escapeHtml(project.excerpt)}</p>` : ""}
             </div>
-            <div class="project-card__info">
-              <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
-              <p class="project-card__sub">${escapeHtml(project.categoryLabel)} · ${escapeHtml(project.year)}</p>
-            </div>
+
+            <span class="credit-row__arrow" aria-hidden="true">↗</span>
           </article>
         `;
       })
       .join("");
 
-    portfolioGrid.querySelectorAll(".project-card").forEach((card) => {
-      const openHandler = () => {
-        const idx = Number(card.getAttribute("data-project-index"));
-        openProjectModal(idx);
-      };
-      card.addEventListener("click", openHandler);
-      card.addEventListener("keydown", (event) => {
+    if (visibleProjects.length) {
+      updateCreditPreview(0);
+    }
+
+    if (portfolioMoreWrap && portfolioMoreBtn) {
+      if (filter === "all" && filteredProjects.length > INITIAL_ALL_LIMIT) {
+        const remaining = filteredProjects.length - INITIAL_ALL_LIMIT;
+        portfolioMoreWrap.hidden = false;
+        portfolioMoreBtn.textContent = showAllProjects
+          ? "Mostrar apenas marcas e empresas"
+          : `Ver todos os ${filteredProjects.length} trabalhos (+${remaining})`;
+      } else {
+        portfolioMoreWrap.hidden = true;
+      }
+    }
+
+    portfolioGrid.querySelectorAll(".credit-row").forEach((row) => {
+      const idx = Number(row.getAttribute("data-project-index"));
+      const openHandler = () => openProjectModal(idx);
+      row.addEventListener("mouseenter", () => updateCreditPreview(idx));
+      row.addEventListener("focus", () => updateCreditPreview(idx));
+      row.addEventListener("click", openHandler);
+      row.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           openHandler();
@@ -224,7 +425,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     4. Interactive Project Modal (Images & Videos from ./assets)
+     5. Modal Interativo (Prévia 5s, Galeria, Entregáveis e WhatsApp + UTM)
   ----------------------------------------------------------------------- */
   function renderMediaItem(item, projectTitle) {
     if (!modalMediaStage) return;
@@ -304,7 +505,6 @@
 
         vid.addEventListener("ended", showGate);
 
-        // Tap video directly to open full Drive link if gate isn't open yet
         vid.addEventListener("click", () => {
           if (vid.paused && gate && !gate.classList.contains("is-visible")) {
             vid.play().catch(() => {});
@@ -328,7 +528,6 @@
         }
 
         vid.play().catch(() => {
-          // If mobile blocks autoplay, show clean play/Drive gate gracefully
           if (gate) gate.classList.add("is-visible");
         });
       }
@@ -395,7 +594,7 @@
         modalThumbs.innerHTML = mediaList
           .map(
             (m, i) => `
-              <button type="button" class="modal__thumb ${i === 0 ? "is-active" : ""}" data-media-idx="${i}" aria-label="Mídia ${i + 1}">
+              <button type="button" class="modal__thumb ${i === 0 ? "is-active" : ""}" data-media-idx="${i}" aria-label="Visualizar mídia ${i + 1}">
                 <img src="${escapeHtml(m.poster || m.src)}" alt="" />
               </button>
             `
@@ -423,16 +622,21 @@
     if (modalClient) modalClient.textContent = project.client;
     if (modalDescription) modalDescription.textContent = project.description;
 
+    const hasDeliverables =
+      Array.isArray(project.deliverables) && project.deliverables.length > 0;
+    if (modalDeliverablesBlock) modalDeliverablesBlock.hidden = !hasDeliverables;
     if (modalDeliverables) {
-      modalDeliverables.innerHTML = (project.deliverables || [])
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join("");
+      modalDeliverables.innerHTML = hasDeliverables
+        ? project.deliverables.map((item) => `<li>${escapeHtml(item)}</li>`).join("")
+        : "";
     }
 
+    const hasSpecs = Array.isArray(project.specs) && project.specs.length > 0;
+    if (modalSpecsBlock) modalSpecsBlock.hidden = !hasSpecs;
     if (modalSpecs) {
-      modalSpecs.innerHTML = (project.specs || [])
-        .map((spec) => `<span class="modal__spec">${escapeHtml(spec)}</span>`)
-        .join("");
+      modalSpecs.innerHTML = hasSpecs
+        ? project.specs.map((spec) => `<span class="modal__spec">${escapeHtml(spec)}</span>`).join("")
+        : "";
     }
 
     if (modalCounter) {
@@ -453,8 +657,9 @@
     }
 
     if (modalWhatsappBtn) {
-      const msg = `Olá Fábio! Vi o projeto "${project.title}" no seu portfólio e gostaria de conversar sobre um trabalho nesse padrão.`;
+      const msg = `Olá, Fábio! Vi o projeto "${project.title}" no seu portfólio e gostaria de conversar sobre um trabalho nesse padrão.`;
       modalWhatsappBtn.setAttribute("href", buildWhatsAppUrl(msg));
+      modalWhatsappBtn.setAttribute("data-pacote", project.id || "projeto");
     }
   }
 
@@ -519,10 +724,51 @@
     });
   }
 
-  initContactLinks();
+  function initPortfolioMoreToggle() {
+    if (portfolioMoreBtn) {
+      portfolioMoreBtn.addEventListener("click", () => {
+        showAllProjects = !showAllProjects;
+        renderPortfolio("all");
+      });
+    }
+    if (creditPreviewBtn) {
+      creditPreviewBtn.addEventListener("click", () => {
+        openProjectModal(previewProjectIndex);
+      });
+    }
+  }
+
+  function initSectionReveal() {
+    const targets = document.querySelectorAll(".reveal-section");
+    if (!targets.length) return;
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+    targets.forEach((el) => revealObserver.observe(el));
+  }
+
+  initOfferAndContactLinks();
   initNavigation();
   updateCategoryCounts();
   initFilterTabs();
+  initPortfolioMoreToggle();
   renderPortfolio("all");
   initModalEvents();
+  initSectionReveal();
 })();

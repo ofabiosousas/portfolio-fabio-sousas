@@ -3,30 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fábio Sousas — Portfólio | Audiovisual 4K, Fotografia, Tráfego Pago &amp; Soluções Web</title>
+  <title>Fábio Sousa — Vídeos que geram conversa no WhatsApp | Marcas e empresas de Goiânia</title>
   <meta
     name="description"
-    content="Fábio Sousas — Videomaker, Fotógrafo, Estrategista Digital, Tráfego Pago e Criador de Soluções Web com IA. Direto ao ponto: portfólio 4K, orçamento no WhatsApp e bastidores."
+    content="Conteúdo que não só aparece: chama cliente para conversar no WhatsApp. Captação em lote, edição, tráfego pago e página que vende para marcas pessoais e empresas locais de Goiânia. Peça seu diagnóstico gratuito de 20 minutos."
   />
-  <meta name="theme-color" content="#F1F0F4" />
+  <meta name="theme-color" content="#0E0E0E" />
 
+  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fábio Sousas — Audiovisual 4K, Fotografia, Tráfego Pago &amp; Soluções Web" />
-  <meta property="og:description" content="Portfólio direto ao ponto: cinema 4K 10-bit S-Log3, fotografia editorial, tráfego pago e soluções web com IA." />
-  <meta property="og:image" content="./assets/fabio-camera-hero.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Fábio Sousa — Vídeos que geram conversa no WhatsApp | Goiânia-GO" />
+  <meta
+    property="og:description"
+    content="Captação, edição, tráfego pago e landing page trabalhando juntos para marcas pessoais e empresas locais de Goiânia. Diagnóstico de Conteúdo gratuito de 20 minutos."
+  />
+  <meta property="og:image" content="./assets/fabio-bastidores.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fábio Sousa — Vídeos que geram conversa no WhatsApp | Goiânia-GO" />
+  <meta
+    name="twitter:description"
+    content="Conteúdo que não só aparece: chama cliente para conversar no WhatsApp. Peça seu diagnóstico gratuito de 20 minutos."
+  />
+  <meta name="twitter:image" content="./assets/fabio-bastidores.jpg" />
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2347544F'/%3E%3Cpath d='M14 22V14H22M42 14H50V22M50 42V50H42M22 50H14V42' stroke='%23F1F0F4' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F1F0F4'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0E'/%3E%3Cpath d='M16 18H34V22H21V30H31V34H21V46H16V18Z' fill='%23F2F0EB'/%3E%3Cpath d='M36 41C38.2 42.4 40.6 43 43 43C45.8 43 47.4 41.7 47.4 39.7C47.4 37.8 46 36.8 42.6 35.9L40.4 35.3C36.6 34.3 34.5 32.1 34.5 28.6C34.5 24.4 37.9 21.5 43.2 21.5C46 21.5 48.5 22.3 50.5 23.6L48.6 27.1C46.9 26 45.1 25.4 43.1 25.4C40.6 25.4 39.1 26.5 39.1 28.2C39.1 29.8 40.2 30.7 43.3 31.5L45.5 32.1C49.8 33.2 52 35.4 52 39.2C52 43.9 48.4 47 42.8 47C39.3 47 36.2 45.9 33.9 44.2L36 41Z' fill='%23F2F0EB'/%3E%3Cline x1='12' y1='52' x2='52' y2='12' stroke='%23D99A4E' stroke-width='2.6'/%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
+
+  <!-- TODO (Analytics): Conecte aqui o script do GA4 (gtag.js / GTM dataLayer) ou do Vercel Web Analytics (/_vercel/insights/script.js ou @vercel/analytics).
+       Os eventos `clique_whatsapp` e `clique_instagram` já estão prontos em js/main.js e disparam automaticamente para gtag, dataLayer e window.va. -->
 
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
@@ -35,300 +50,869 @@
   <div class="page-grid-bg" aria-hidden="true"></div>
   <div class="page-ambient" aria-hidden="true"></div>
 
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
   <!-- =========================================================
-       NAVBAR ULTRA-MINIMALISTA FIXA
+       1. CABEÇALHO FIXO
   ========================================================== -->
   <header class="navbar" id="navbar">
-    <div class="hub-container navbar__inner">
-      <a href="#topo" class="brand" aria-label="Fábio Sousas - Início">
+    <div class="page-container navbar__inner">
+      <a href="#topo" class="brand" aria-label="Fábio Sousa — Início">
         <span class="brand__mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="4" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+            <path d="M7.5 9.5H16.2V11.4H9.8V15.1H14.8V16.9H9.8V22.5H7.5V9.5Z" fill="currentColor"/>
+            <path d="M17.3 20.1C18.4 20.8 19.6 21.1 20.9 21.1C22.4 21.1 23.3 20.4 23.3 19.3C23.3 18.2 22.5 17.7 20.7 17.2L19.6 16.9C17.6 16.3 16.5 15.2 16.5 13.4C16.5 11.2 18.3 9.7 21 9.7C22.4 9.7 23.7 10.1 24.7 10.8L23.7 12.6C22.9 12 22 11.7 20.9 11.7C19.6 11.7 18.8 12.3 18.8 13.2C18.8 14.1 19.4 14.6 21 15L22.2 15.3C24.4 15.9 25.6 17.1 25.6 19.1C25.6 21.6 23.7 23.2 20.8 23.2C19 23.2 17.4 22.6 16.2 21.7L17.3 20.1Z" fill="currentColor"/>
+            <line x1="5" y1="27" x2="27" y2="5" stroke="#D99A4E" stroke-width="1.45"/>
           </svg>
         </span>
-        <span class="brand__text">Fábio <strong>Sousas</strong></span>
+        <span class="brand__text">FÁBIO <strong>SOUSA</strong></span>
       </a>
 
-      <nav class="nav" aria-label="Navegação rápida">
-        <a href="#projetos" class="nav__link">Projetos</a>
-        <a href="#especialidades" class="nav__link">Especialidades</a>
-        <a href="#bastidores" class="nav__link">Bastidores</a>
-        <a href="#contato" class="nav__link">Contato</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#como-funciona" class="nav__link">Como funciona</a>
+        <a href="#pacotes" class="nav__link">Pacotes</a>
+        <a href="#projetos" class="nav__link">Trabalhos</a>
+        <a href="#duvidas" class="nav__link">Dúvidas</a>
       </nav>
 
       <a
         href="#"
-        class="nav-cta js-whatsapp-link"
+        class="nav-cta js-wa-cta"
+        data-cta="cabecalho"
+        data-pacote="diagnostico"
         target="_blank"
         rel="noopener noreferrer"
       >
         <span class="status-dot" aria-hidden="true"></span>
-        <span>WhatsApp</span>
+        <span>Diagnóstico gratuito</span>
       </a>
     </div>
   </header>
 
-  <main id="topo" class="hub-main">
-    <div class="hub-container">
-      <!-- =======================================================
-           1. PERFIL COMPACTO DE ALTO IMPACTO (Estilo Bio/Hub)
-      ======================================================== -->
-      <section class="profile-hero" aria-labelledby="hero-title">
-        <div class="profile-stage">
-          <div class="profile-avatar-wrap">
-            <img
-              src="./assets/fabio-perfil.jpg"
-              alt="Fábio Sousas — Videomaker, Fotógrafo, Estrategista Digital, Tráfego Pago e Soluções Web com IA"
-              class="profile-avatar"
-              width="280"
-              height="280"
-            />
-            <span class="floating-chip floating-chip--left" aria-hidden="true">4K S-Log3</span>
-            <span class="floating-chip floating-chip--right" aria-hidden="true">Tráfego &amp; IA</span>
-          </div>
+  <main id="conteudo-principal" class="sales-main">
+    <!-- Atalhos rápidos exclusivos no mobile (substitui .nav oculto em <=760px) -->
+    <nav class="mobile-quick-nav" aria-label="Atalhos rápidos">
+      <div class="page-container mobile-quick-nav__inner">
+        <a href="#como-funciona" class="mobile-quick-nav__pill">Como funciona</a>
+        <a href="#pacotes" class="mobile-quick-nav__pill">Pacotes e valores</a>
+        <a href="#projetos" class="mobile-quick-nav__pill">Trabalhos</a>
+        <a href="#duvidas" class="mobile-quick-nav__pill">Dúvidas</a>
+      </div>
+    </nav>
 
-          <h1 class="profile-name" id="hero-title">
-            Fábio <span class="profile-name__script">Sousas</span>
-          </h1>
-
-          <div class="welcome-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Bem-vindo(a)!</span>
-          </div>
-
-          <p class="profile-role">
-            Videomaker · Fotógrafo · Estrategista Digital · Tráfego Pago · Soluções Web com IA
-          </p>
-
-          <p class="profile-bio">
-            Transformo ideias em presença visual e digital de alto padrão. Uno direção audiovisual 4K 10-bit S-Log3, color grading no DaVinci Resolve, fotografia editorial, estratégia digital, tráfego pago e criação de soluções web com IA — do conceito ao resultado final.
-          </p>
-
-          <span class="quick-cue" aria-hidden="true">Acesso rápido ↓</span>
+    <!-- =========================================================
+         2. HERO (FRAME DE FILME — STILL REAL DE BASTIDORES)
+    ========================================================== -->
+    <section class="hero-section theme-dark" id="topo" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="hero-stage__bg" aria-hidden="true">
+          <img
+            src="./assets/fabio-bastidores.jpg"
+            alt=""
+            width="800"
+            height="1200"
+            fetchpriority="high"
+          />
+          <div class="hero-stage__scrim"></div>
         </div>
-      </section>
 
-      <!-- =======================================================
-           2. BENTO HUB DIRETO AO PONTO (Links & Ações Principais)
-      ======================================================== -->
-      <section class="hub-bento" id="especialidades" aria-label="Ações e especialidades principais">
-        <!-- Card 1 (Full Width): Orçamento Direto -->
-        <a
-          href="#"
-          class="hub-card hub-card--hero js-whatsapp-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="hub-card__content">
-            <span class="hub-card__icon-badge" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <rect x="2" y="5" width="15" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M17 10l5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
+        <div class="page-container hero-stage__inner">
+          <div class="hero-slate" aria-label="Identificação de produção">
+            <span class="hero-slate__id">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span>FÁBIO SOUSA — VIDEOMAKER PARA MARCAS • GOIÂNIA</span>
             </span>
-            <h2 class="hub-card__title">
-              Precisa de Vídeo 4K, Tráfego Pago<br />
-              <span>ou Soluções Web com IA?</span>
-            </h2>
-            <span class="pill-cta pill-cta--emerald">
-              <span>FAÇA UM ORÇAMENTO</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+            <span class="hero-slate__meta" aria-hidden="true">GOIÂNIA-GO / 16:9 / CAPTAÇÃO + EDIÇÃO</span>
           </div>
 
-          <div class="hub-card__media-right" aria-hidden="true">
-            <img src="./assets/fabio-camera-hero.jpg" alt="" />
-            <div class="hub-card__media-fade"></div>
-          </div>
-        </a>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-audience">Para marcas pessoais e empresas de Goiânia</p>
 
-        <!-- Card 2 (Half Width): Pasta Interativa de Portfólio 2026 -->
-        <a href="#projetos" class="hub-card hub-card--folder">
-          <div class="glass-folder" aria-hidden="true">
-            <div class="glass-folder__back"></div>
-            <div class="glass-folder__sheets">
-              <img src="./assets/drive-magnani_2.jpg" alt="" class="folder-sheet folder-sheet--1" />
-              <img src="./assets/foto-editorial-moda.jpg" alt="" class="folder-sheet folder-sheet--2" />
-              <img src="./assets/drive-pib_1.jpg" alt="" class="folder-sheet folder-sheet--3" />
-            </div>
-            <div class="glass-folder__front">
-              <span class="glass-folder__meta">Audiovisual | Foto | Tráfego | Web</span>
-              <strong class="glass-folder__title">Portfolio</strong>
-              <span class="glass-folder__year">2026</span>
-            </div>
-          </div>
+              <h1 class="hero-title" id="hero-title">
+                Conteúdo que não só aparece: chama cliente para conversar no WhatsApp.
+              </h1>
 
-          <div class="hub-card__folder-copy">
-            <h2 class="hub-card__title hub-card__title--sm">
-              Conheça meu <span>Portfólio</span>
-            </h2>
-            <span class="pill-cta pill-cta--dark">
-              <span>VER PROJETOS</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
+              <p class="hero-subtitle">
+                Chega de vídeo bonito que só rende curtida de conhecido. Eu uno
+                <strong>captação em lote, edição, tráfego pago e página que vende</strong>
+                para o seu perfil mostrar o tamanho real do seu trabalho e levar gente certa para o seu WhatsApp.
+              </p>
 
-        <!-- Card 3 (Half Width): Instagram & Bastidores com Mini-Fan Social -->
-        <a
-          href="#"
-          class="hub-card hub-card--insta js-instagram-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="insta-fan" aria-hidden="true">
-            <div class="insta-mini insta-mini--left">
-              <img src="./assets/fabio-perfil.jpg" alt="" />
-            </div>
-            <div class="insta-mini insta-mini--center">
-              <img src="./assets/fabio-camera-hero.jpg" alt="" />
-            </div>
-            <div class="insta-mini insta-mini--right">
-              <img src="./assets/fabio-bastidores.jpg" alt="" />
-            </div>
-          </div>
+              <div class="hero-actions" id="heroActions">
+                <a
+                  href="#"
+                  class="btn-sales btn-sales--amber js-wa-cta"
+                  data-cta="hero"
+                  data-pacote="diagnostico"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Pedir meu diagnóstico gratuito</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
 
-          <div class="hub-card__folder-copy">
-            <div class="insta-head">
-              <span class="insta-badge" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
-                </svg>
-              </span>
-              <span class="insta-handle js-instagram-handle">@ofabiosousas</span>
-            </div>
-            <h2 class="hub-card__title hub-card__title--sm">
-              Acompanhe no <span>Instagram</span>
-            </h2>
-            <span class="pill-cta pill-cta--emerald">
-              <span>VER BASTIDORES</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
+                <a href="#projetos" class="btn-sales btn-sales--ghost">
+                  <span>Ver trabalhos</span>
+                </a>
+              </div>
 
-        <!-- Card 4 (Full Width): Padrão de Produção & Projeto Sob Medida -->
-        <div class="hub-card hub-card--custom" id="bastidores">
-          <div class="hub-card__media-left" aria-hidden="true">
-            <img src="./assets/fabio-bastidores.jpg" alt="" loading="lazy" />
-            <div class="hub-card__media-fade hub-card__media-fade--left"></div>
-            <span class="hud-chip"><span class="hud-chip__dot"></span>FÁBIO SOUSAS</span>
-          </div>
+              <p class="hero-reassurance">
+                20 min de análise prática do seu perfil · sem obrigação de contratar · 4 vagas/mês
+              </p>
 
-          <div class="hub-card__content hub-card__content--right">
-            <span class="mini-label">PADRÃO DE PRODUÇÃO &amp; TECNOLOGIA</span>
-            <h2 class="hub-card__title hub-card__title--md">
-              Precisa de <span>algo sob medida?</span>
-            </h2>
-            <div class="spec-pills" aria-label="Especificações de produção">
-              <span>4K 10-Bit S-Log3</span>
-              <span>DaVinci Resolve</span>
-              <span>Tráfego Pago</span>
-              <span>Soluções Web &amp; IA</span>
+              <p class="hero-microproof">
+                <span>Trabalhos para barbearia, estética, igrejas, eventos e empresas locais em Goiânia e região.</span>
+              </p>
             </div>
-            <a
-              href="#"
-              class="pill-cta pill-cta--dark js-whatsapp-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>FALE COMIGO E VAMOS CRIAR JUNTOS</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+
+            <figure class="hero-mobile-frame">
+              <img
+                src="./assets/fabio-bastidores.jpg"
+                alt="Fábio Sousa operando câmera Sony em gravação externa em Goiânia"
+                width="800"
+                height="1200"
+                fetchpriority="high"
+              />
+              <figcaption class="hero-mobile-frame__cap">
+                <span>FÁBIO SOUSA · BASTIDORES EM CAMPO</span>
+                <span>GOIÂNIA-GO</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =======================================================
-           3. PORTFÓLIO COMPACTO VISUAL (Abas JS + Modal Detalhado)
-      ======================================================== -->
-      <section class="portfolio-compact" id="projetos" aria-labelledby="projetos-title">
-        <div class="portfolio-compact__head">
+    <!-- =========================================================
+         3. "ISSO SOA FAMILIAR?" (GRADE SUÍÇA ESCURA)
+    ========================================================== -->
+    <section class="sales-section theme-dark reveal-section" id="dores" aria-labelledby="dores-title">
+      <div class="page-container">
+        <div class="swiss-split">
+          <div class="swiss-split__aside">
+            <span class="mono-tag">GOIÂNIA-GO / CAMPO</span>
+            <h2 class="section-heading" id="dores-title">Isso soa familiar?</h2>
+          </div>
+
+          <div class="swiss-split__main">
+            <div class="pains-list">
+              <article class="pain-row">
+                <span class="pain-row__num" aria-hidden="true">01</span>
+                <div class="pain-row__body">
+                  <h3 class="pain-row__title">“Eu posto, mas ninguém chama no WhatsApp”</h3>
+                  <p class="pain-row__text">
+                    O vídeo até fica bonito e recebe elogio de quem já te conhece, mas passa a semana e o WhatsApp continua parado sem gente nova pedindo orçamento.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pain-row">
+                <span class="pain-row__num" aria-hidden="true">02</span>
+                <div class="pain-row__body">
+                  <h3 class="pain-row__title">“Meu perfil não mostra o tamanho do meu trabalho”</h3>
+                  <p class="pain-row__text">
+                    Na prática você entrega muito bem, mas quem cai no seu Instagram hoje vê um perfil genérico — e acaba comparando preço com quem entrega menos.
+                  </p>
+                </div>
+              </article>
+
+              <article class="pain-row">
+                <span class="pain-row__num" aria-hidden="true">03</span>
+                <div class="pain-row__body">
+                  <h3 class="pain-row__title">“Não tenho tempo nem ideia para gravar toda semana”</h3>
+                  <p class="pain-row__text">
+                    Entre atender clientes e tocar a empresa, falta tempo para planejar pauta, montar roteiro e parar a rotina toda semana para gravar do zero.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="pain-closing">
+          <p class="pain-closing__quote">
+            O problema não é falta de talento. <strong>É falta de sistema.</strong>
+          </p>
+          <a
+            href="#"
+            class="btn-sales btn-sales--white js-wa-cta"
+            data-cta="dores"
+            data-pacote="diagnostico"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Quero resolver isso no diagnóstico gratuito</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. COMO FUNCIONA (TABELA HONESTA DE PROCESSO)
+    ========================================================== -->
+    <section class="sales-section theme-dark reveal-section" id="como-funciona" aria-labelledby="como-funciona-title">
+      <div class="page-container">
+        <div class="section-head section-head--row">
           <div>
-            <span class="mini-label">PORTFÓLIO 2026</span>
-            <h2 class="portfolio-compact__title" id="projetos-title">
-              Trabalhos selecionados
-            </h2>
+            <span class="mono-tag">FLUXO DE PRODUÇÃO</span>
+            <h2 class="section-heading" id="como-funciona-title">Como funciona na prática</h2>
+          </div>
+          <p class="section-sub">
+            Processo desenhado para respeitar sua agenda: gravamos concentrado e colocamos cada peça para trabalhar a favor do seu comercial.
+          </p>
+        </div>
+
+        <ol class="process-table">
+          <li class="process-row">
+            <span class="process-row__num">01</span>
+            <h3 class="process-row__title">Diagnóstico (20 min, gratuito)</h3>
+            <p class="process-row__text">
+              Analisamos seu perfil atual, seu público e os 3 pontos que hoje travam o cliente de clicar no link e chamar no WhatsApp.
+            </p>
+          </li>
+
+          <li class="process-row">
+            <span class="process-row__num">02</span>
+            <h3 class="process-row__title">Roteiro e pauta</h3>
+            <p class="process-row__text">
+              Antes da gravação você recebe os temas, ganchos de abertura e estrutura de fala pensados para responder dúvidas reais de quem compra.
+            </p>
+          </li>
+
+          <li class="process-row">
+            <span class="process-row__num">03</span>
+            <h3 class="process-row__title">Captação em lote</h3>
+            <p class="process-row__text">
+              Gravamos o mês inteiro de vídeos em uma única diária bem dirigida — sem travar sua semana toda vez que precisar postar.
+            </p>
+          </li>
+
+          <li class="process-row">
+            <span class="process-row__num">04</span>
+            <h3 class="process-row__title">Edição, tráfego e métricas</h3>
+            <p class="process-row__text">
+              Vídeos editados com chamada clara, anúncios rodando para o público certo e acompanhamento simples: visitas, cliques, conversas e orçamentos na mesa.
+            </p>
+          </li>
+        </ol>
+
+        <div class="section-cta-row">
+          <a
+            href="#"
+            class="btn-sales btn-sales--white js-wa-cta"
+            data-cta="como-funciona"
+            data-pacote="diagnostico"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Agendar meu diagnóstico gratuito de 20 min</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PACOTES (ÚNICA SEÇÃO CLARA #F5F3EF — TABELA HONESTA)
+    ========================================================== -->
+    <section class="sales-section theme-paper-white reveal-section" id="pacotes" aria-labelledby="pacotes-title">
+      <div class="page-container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="mono-tag">VALORES E ENTREGÁVEIS</span>
+            <h2 class="section-heading" id="pacotes-title">Escolha o passo certo para o seu momento</h2>
+          </div>
+          <p class="section-sub">
+            Sem pacote confuso nem letra miúda. Entregáveis claros, prazo definido e entrada sem risco.
+          </p>
+        </div>
+
+        <div class="packages-table">
+          <!-- Pacote 1: Diagnóstico de Conteúdo -->
+          <article class="package-row">
+            <div class="package-row__lead">
+              <span class="package-row__kicker">PORTA DE ENTRADA</span>
+              <h3 class="package-row__title">Diagnóstico de Conteúdo</h3>
+              <p class="package-row__price">
+                <strong>Gratuito</strong>
+                <span>conversa de 20 minutos · 4 vagas/mês</span>
+              </p>
+              <p class="package-row__fit">
+                <strong>Para quem é:</strong> quer descobrir por que o perfil hoje não vira conversa no WhatsApp antes de investir.
+              </p>
+            </div>
+
+            <ul class="package-row__list">
+              <li>Análise real do seu perfil e posicionamento atual</li>
+              <li>3 erros concretos que hoje travam a venda</li>
+              <li>Plano direto de correção para aplicar</li>
+              <li>Sem obrigação de contratar depois</li>
+            </ul>
+
+            <div class="package-row__cta">
+              <a
+                href="#"
+                class="btn-sales btn-sales--ink-outline btn-sales--full js-wa-cta"
+                data-cta="pacote-diagnostico"
+                data-pacote="diagnostico"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Quero meu diagnóstico</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pacote 2: Dia de Conteúdo (selo factual "Produção em lote") -->
+          <article class="package-row package-row--featured">
+            <div class="package-row__lead">
+              <span class="package-row__kicker package-row__kicker--accent">PRODUÇÃO EM LOTE</span>
+              <h3 class="package-row__title">Dia de Conteúdo</h3>
+              <p class="package-row__price">
+                <strong class="js-price-dia">a partir de R$ 1.200</strong>
+                <span>diária fechada · sem fidelidade</span>
+              </p>
+              <p class="package-row__fit">
+                <strong>Para quem é:</strong> quer destravar o mês de vídeos em uma única gravação, sem compromisso mensal.
+              </p>
+            </div>
+
+            <ul class="package-row__list">
+              <li>Roteiro e pauta definidos antes da gravação</li>
+              <li>1 diária completa de captação em lote</li>
+              <li>Edição de 8 a 12 vídeos prontos para postar</li>
+              <li>Capas e legendas com chamada para o WhatsApp</li>
+              <li>Entrega em até 7 dias úteis · 2 rodadas de ajustes</li>
+            </ul>
+
+            <div class="package-row__cta">
+              <a
+                href="#"
+                class="btn-sales btn-sales--ink btn-sales--full js-wa-cta"
+                data-cta="pacote-dia-de-conteudo"
+                data-pacote="dia-de-conteudo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Quero meu dia de conteúdo</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pacote 3: Conteúdo + Tráfego -->
+          <article class="package-row">
+            <div class="package-row__lead">
+              <span class="package-row__kicker">SISTEMA CONTÍNUO</span>
+              <h3 class="package-row__title">Conteúdo + Tráfego</h3>
+              <p class="package-row__price">
+                <strong class="js-price-mensal">a partir de R$ 2.490/mês</strong>
+                <span>verba de anúncios à parte · mín. 3 meses</span>
+              </p>
+              <p class="package-row__fit">
+                <strong>Para quem é:</strong> quer produção recorrente + anúncios no Meta Ads levando gente nova para o WhatsApp todo mês.
+              </p>
+            </div>
+
+            <ul class="package-row__list">
+              <li>Captação mensal em lote com roteiro e direção</li>
+              <li>Edição dos vídeos + peças para anúncios</li>
+              <li>Gestão de tráfego pago no Meta Ads</li>
+              <li>Relatório mensal simples (visitas, cliques e conversas)</li>
+              <li>Permanência mínima de 3 meses · verba à parte</li>
+            </ul>
+
+            <div class="package-row__cta">
+              <a
+                href="#"
+                class="btn-sales btn-sales--ink btn-sales--full js-wa-cta"
+                data-cta="pacote-mensal"
+                data-pacote="conteudo-trafego"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Quero conteúdo que vende todo mês</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Faixa de Upsell: Landing Page -->
+        <div class="upsell-bar">
+          <div class="upsell-bar__copy">
+            <span class="mono-tag">EXTENSÃO OPCIONAL</span>
+            <p class="upsell-bar__text">
+              <strong>Precisa de uma página que vende?</strong>
+              Landing page <span class="js-price-lp">a partir de R$ 1.000</span>, com rastreamento de cliques.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="btn-sales btn-sales--ink js-wa-cta"
+            data-cta="upsell-landing-page"
+            data-pacote="landing-page"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Quero uma landing page que vende</span>
+          </a>
+        </div>
+
+        <!-- Nota honesta -->
+        <p class="honest-note">
+          Não prometo venda garantida. Prometo método, constância e número na mesa toda semana.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PROVA (OCULTA ATÉ PREENCHIMENTO COM DADOS REAIS)
+         Para reativar quando houver cases e depoimentos reais:
+         1. Preencha os campos [PREENCHER] abaixo com dados autorizados.
+         2. Remova o atributo `hidden` da tag <section id="prova">.
+    ========================================================== -->
+    <section class="sales-section theme-dark reveal-section" id="prova" aria-labelledby="prova-title" hidden>
+      <div class="page-container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="mono-tag">PROVA E RESULTADOS</span>
+            <h2 class="section-heading" id="prova-title">Antes, o que foi feito e resultado</h2>
+          </div>
+          <p class="section-sub">
+            Trabalhos reais em campo para barbearia, estética, igrejas, eventos e empresas locais em Goiânia e região.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <div class="proof-card__head">
+              <span class="proof-card__segment">Estética / Marca pessoal</span>
+            </div>
+            <h3 class="proof-card__client">[PREENCHER: Nome real da clínica ou profissional — Goiânia]</h3>
+            <dl class="proof-card__dl">
+              <div>
+                <dt>Antes</dt>
+                <dd>[PREENCHER: situação real do perfil e captação antes do trabalho]</dd>
+              </div>
+              <div>
+                <dt>O que foi feito</dt>
+                <dd>[PREENCHER: entregas reais — ex.: diária de vídeos, roteiro, página ou tráfego]</dd>
+              </div>
+              <div>
+                <dt>Resultado</dt>
+                <dd>[PREENCHER: resultado real mensurável ou percepção confirmada pelo cliente]</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-card__head">
+              <span class="proof-card__segment">Empresa local / Barbearia ou Varejo</span>
+            </div>
+            <h3 class="proof-card__client">[PREENCHER: Nome real da empresa local atendida]</h3>
+            <dl class="proof-card__dl">
+              <div>
+                <dt>Antes</dt>
+                <dd>[PREENCHER: gargalo real antes da organização do conteúdo]</dd>
+              </div>
+              <div>
+                <dt>O que foi feito</dt>
+                <dd>[PREENCHER: captação, banco de imagens, vídeos ou relatório entregue]</dd>
+              </div>
+              <div>
+                <dt>Resultado</dt>
+                <dd>[PREENCHER: ganho real obtido — sem inflar nem inventar números]</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-card__head">
+              <span class="proof-card__segment">Depoimento de cliente</span>
+            </div>
+            <blockquote class="proof-card__quote">
+              “[PREENCHER: depoimento real enviado por cliente no WhatsApp ou vídeo, com autorização de uso.]”
+            </blockquote>
+            <p class="proof-card__author">
+              <strong>[PREENCHER: Nome real do cliente]</strong>
+              <span>[PREENCHER: Negócio / @instagram — Goiânia-GO]</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. TRABALHOS SELECIONADOS (ÍNDICE DE CRÉDITOS + STILL HOVER)
+    ========================================================== -->
+    <section class="sales-section theme-dark portfolio-section reveal-section" id="projetos" aria-labelledby="projetos-title">
+      <div class="page-container">
+        <div class="portfolio-compact__head">
+          <div class="portfolio-compact__intro">
+            <span class="mono-tag">ÍNDICE DE TRABALHOS / 2026</span>
+            <h2 class="section-heading" id="projetos-title">Trabalhos selecionados</h2>
+            <p class="section-sub">
+              Clique em qualquer projeto para ver a prévia em vídeo ou galeria completa, o que foi entregue e pedir um trabalho nesse padrão.
+            </p>
           </div>
 
-          <!-- Filter Tabs -->
-          <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+          <!-- Filtros em texto simples com contagem (ordem exata solicitada) -->
+          <div class="filter-bar" role="tablist" aria-label="Filtrar trabalhos por segmento">
             <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
               <span>Todos</span>
               <span class="filter-tab__count" data-count="all">0</span>
             </button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="audiovisual">
-              <span>Audiovisual &amp; Reels</span>
-              <span class="filter-tab__count" data-count="audiovisual">0</span>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="marcas-pessoais">
+              <span>Marcas pessoais</span>
+              <span class="filter-tab__count" data-count="marcas-pessoais">0</span>
             </button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="fotografia">
-              <span>Fotografia</span>
-              <span class="filter-tab__count" data-count="fotografia">0</span>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="empresas-locais">
+              <span>Empresas locais</span>
+              <span class="filter-tab__count" data-count="empresas-locais">0</span>
             </button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web-ia">
-              <span>Soluções Web &amp; IA</span>
-              <span class="filter-tab__count" data-count="web-ia">0</span>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="eventos-igrejas">
+              <span>Eventos e igrejas</span>
+              <span class="filter-tab__count" data-count="eventos-igrejas">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="sites-ia">
+              <span>Páginas e IA</span>
+              <span class="filter-tab__count" data-count="sites-ia">0</span>
             </button>
           </div>
         </div>
 
-        <div class="portfolio-grid" id="portfolioGrid" aria-live="polite">
-          <!-- Cards visuais compactos renderizados via js/main.js -->
+        <div class="credits-layout">
+          <div class="credits-list" id="portfolioGrid" aria-live="polite">
+            <!-- Créditos renderizados via js/main.js a partir dos 16 projetos em js/projects.js -->
+          </div>
+
+          <aside class="credits-preview" id="creditPreview" aria-label="Prévia visual do trabalho selecionado">
+            <button type="button" class="credits-preview__trigger" id="creditPreviewBtn" aria-label="Abrir detalhes do trabalho em destaque">
+              <div class="credits-preview__frame">
+                <img
+                  id="creditPreviewImg"
+                  src="./assets/cine-natalia-queiroz.jpg"
+                  alt="Prévia do trabalho selecionado"
+                  loading="lazy"
+                  width="640"
+                  height="400"
+                />
+              </div>
+              <div class="credits-preview__meta">
+                <span class="credits-preview__credit" id="creditPreviewCredit">SAÚDE &amp; ESTÉTICA • REELS • CAPTAÇÃO + EDIÇÃO</span>
+                <span class="credits-preview__title" id="creditPreviewTitle">Reels Estratégico — Natália Queiroz</span>
+              </div>
+            </button>
+          </aside>
         </div>
-      </section>
-    </div>
+
+        <div class="portfolio-more-wrap" id="portfolioMoreWrap" hidden>
+          <button type="button" class="btn-sales btn-sales--ghost" id="portfolioMoreBtn">
+            Ver todos os 16 trabalhos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. QUEM É O FÁBIO (FICHA DE CAMPO + CONTACT SHEET IRREGULAR)
+    ========================================================== -->
+    <section class="sales-section theme-dark reveal-section" id="sobre" aria-labelledby="sobre-title">
+      <div class="page-container">
+        <div class="about-grid">
+          <div class="contact-sheet" aria-label="Registros reais de bastidores e campo">
+            <figure class="contact-frame contact-frame--tall">
+              <div class="contact-frame__img-wrap">
+                <img
+                  src="./assets/fabio-perfil.jpg"
+                  alt="Retrato de Fábio Sousa em Goiânia"
+                  class="about-photo about-photo--main"
+                  loading="lazy"
+                  width="900"
+                  height="1200"
+                />
+              </div>
+              <figcaption class="contact-frame__cap">GOIÂNIA-GO / RETRATO</figcaption>
+            </figure>
+
+            <div class="contact-sheet__side">
+              <figure class="contact-frame contact-frame--wide">
+                <div class="contact-frame__img-wrap">
+                  <img
+                    src="./assets/drive-barbearia_1.jpg"
+                    alt="Registro fotográfico comercial na Barbearia AF em Goiânia"
+                    class="about-photo about-photo--sub"
+                    loading="lazy"
+                    width="900"
+                    height="600"
+                  />
+                </div>
+                <figcaption class="contact-frame__cap">GOIÂNIA-GO / BARBEARIA AF</figcaption>
+              </figure>
+
+              <figure class="contact-frame contact-frame--compact">
+                <div class="contact-frame__img-wrap">
+                  <img
+                    src="./assets/drive-pib_1.jpg"
+                    alt="Registro documental em preto e branco de música ao vivo em igreja"
+                    class="about-photo about-photo--origin"
+                    loading="lazy"
+                    width="800"
+                    height="533"
+                  />
+                </div>
+                <figcaption class="contact-frame__cap">ANÁPOLIS / PALCO &amp; IGREJA</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="mono-tag">FICHA DE CAMPO / GOIÂNIA-GO</span>
+            <h2 class="section-heading" id="sobre-title">Quem é o Fábio</h2>
+            <p class="about-copy__lead">
+              Sou fotógrafo e videomaker em Goiânia, cristão e músico — e aprendi na prática que imagem bonita sozinha não paga conta.
+            </p>
+            <p class="about-copy__text">
+              Por muito tempo vi bons profissionais e empresas locais entregarem um trabalho excelente no dia a dia, mas perderem clientes porque o Instagram não comunicava confiança nem tinha caminho claro até o WhatsApp.
+            </p>
+            <p class="about-copy__text">
+              Foi por isso que fui estudar vendas, tráfego pago, edição orientada à retenção e páginas com IA. Hoje eu junto tudo em um sistema simples: você foca em atender bem o seu cliente, e eu cuido para a sua imagem trazer gente certa para conversar com você.
+            </p>
+            <p class="about-copy__footnote">
+              Atendimento direto comigo em Goiânia-GO — sem intermediários entre quem planeja, grava, edita e acompanha os números.
+            </p>
+            <div class="about-actions">
+              <a href="#pacotes" class="btn-sales btn-sales--white">
+                <span>Ver pacotes e valores</span>
+              </a>
+              <a
+                href="https://instagram.com/ofabiosousas"
+                class="about-ig-link js-instagram-link"
+                data-cta="sobre-instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.9"/>
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/>
+                  <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>
+                </svg>
+                <span>Ver bastidores em <strong class="js-instagram-handle">@ofabiosousas</strong></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. FAQ / DÚVIDAS FREQUENTES (REGRAS CLARAS — GRADE SUÍÇA)
+    ========================================================== -->
+    <section class="sales-section theme-dark reveal-section" id="duvidas" aria-labelledby="duvidas-title">
+      <div class="page-container">
+        <div class="swiss-split">
+          <div class="swiss-split__aside">
+            <span class="mono-tag">REGRAS E PRAZOS</span>
+            <h2 class="section-heading" id="duvidas-title">Dúvidas frequentes</h2>
+            <p class="section-sub">
+              Tudo combinado antes de começar: prazos, ajustes, verba de anúncios e direitos sobre os arquivos.
+            </p>
+          </div>
+
+          <div class="swiss-split__main">
+            <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__q">Quanto custa começar?</summary>
+            <div class="faq-item__a">
+              <p>
+                O primeiro passo é o <strong>Diagnóstico de Conteúdo de 20 minutos, que é gratuito</strong>. A partir dele, o <strong>Dia de Conteúdo</strong> começa em <strong>R$ 1.200</strong>, o pacote mensal <strong>Conteúdo + Tráfego</strong> começa em <strong>R$ 2.490/mês</strong> e a <strong>Landing Page que vende</strong> começa em <strong>R$ 1.000</strong>. O escopo fechado e a forma de pagamento são definidos por escrito na proposta após o diagnóstico.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">A verba de anúncios está inclusa?</summary>
+            <div class="faq-item__a">
+              <p>
+                Não. No pacote <strong>Conteúdo + Tráfego</strong>, a verba investida no Meta Ads (Instagram e Facebook) é à parte e paga diretamente na sua própria conta de anúncios, com total transparência sobre quanto entra em mídia. O valor sugerido para começar é alinhado no diagnóstico de acordo com o seu segmento e região.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Qual é o prazo de entrega dos vídeos?</summary>
+            <div class="faq-item__a">
+              <p>
+                Até <strong>7 dias úteis</strong> após o dia da captação em lote. Os arquivos chegam organizados, com capas e sugestões de legenda e chamada para o WhatsApp.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Quantas alterações estão inclusas?</summary>
+            <div class="faq-item__a">
+              <p>
+                Estão inclusas <strong>2 rodadas de ajustes</strong> por entrega para refinar cortes, legendas, textos de capa ou ritmo — tudo combinado de forma objetiva para não atrasar suas publicações.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Existe fidelidade?</summary>
+            <div class="faq-item__a">
+              <p>
+                No <strong>Dia de Conteúdo</strong> e na <strong>Landing Page</strong> não há fidelidade. No pacote mensal <strong>Conteúdo + Tráfego</strong>, a permanência mínima é de <strong>3 meses</strong>, tempo necessário para testar criativos, calibrar o público no Meta Ads e medir consistência real de conversas.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Os arquivos finais são meus?</summary>
+            <div class="faq-item__a">
+              <p>
+                Sim. Todos os vídeos finalizados, capas e fotos entregues são seus para publicar no Instagram, rodar em anúncios, usar no WhatsApp ou colocar no seu site.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Você atende fora de Goiânia?</summary>
+            <div class="faq-item__a">
+              <p>
+                A base presencial de gravação é <strong>Goiânia e região metropolitana</strong> (outras cidades podem ser combinadas com deslocamento à parte). Já o Diagnóstico, o acompanhamento de estratégia, a gestão de tráfego e a criação de landing pages atendem normalmente à distância.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Preciso aparecer nos vídeos?</summary>
+            <div class="faq-item__a">
+              <p>
+                Para marcas pessoais, aparecer ajuda muito a gerar confiança — e você não fica travado na frente da câmera porque eu levo o roteiro pronto e conduzo cada fala passo a passo. Se preferir começar com menos exposição, também montamos formatos com bastidores, demonstração do serviço, locução e depoimentos.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">O diagnóstico gratuito obriga a contratar alguma coisa?</summary>
+            <div class="faq-item__a">
+              <p>
+                <strong>Não.</strong> São 20 minutos objetivos para olhar seu perfil, apontar 3 erros práticos que estão segurando suas vendas e te entregar um plano de correção. Você pode aplicar sozinho ou, se fizer sentido, conversamos sobre o melhor pacote.
+              </p>
+            </div>
+          </details>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. CHAMADA FINAL
+    ========================================================== -->
+    <section class="final-cta-section theme-dark reveal-section" id="chamada-final" aria-labelledby="chamada-final-title">
+      <div class="page-container">
+        <div class="final-cta-card">
+          <span class="mono-tag">PRÓXIMO PASSO</span>
+          <h2 class="final-cta-card__title" id="chamada-final-title">
+            Seu perfil está vendendo ou só aparecendo?
+          </h2>
+          <p class="final-cta-card__text">
+            Reserve 20 minutos para olharmos juntos o seu perfil e traçar o caminho mais curto entre o seu conteúdo e o seu WhatsApp.
+          </p>
+          <a
+            href="#"
+            class="btn-sales btn-sales--white btn-sales--lg js-wa-cta"
+            data-cta="chamada-final"
+            data-pacote="diagnostico"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Pedir meu diagnóstico gratuito</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="final-cta-card__slots">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span>Apenas 4 vagas de diagnóstico gratuito por mês</span>
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
-       4. RODAPÉ DIRETO & CHAMADA PARA ORÇAMENTO
+       11. RODAPÉ
   ========================================================== -->
-  <footer class="footer-compact" id="contato">
-    <div class="hub-container footer-compact__inner">
-      <div class="footer-compact__cta">
-        <p class="footer-compact__eyebrow">PRONTO PARA COMEÇAR?</p>
-        <div class="footer-compact__buttons">
-          <a href="#" class="pill-cta pill-cta--emerald js-whatsapp-link" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+  <footer class="footer-sales theme-dark" id="contato">
+    <div class="page-container footer-sales__inner">
+      <div class="footer-sales__left">
+        <strong class="footer-sales__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="4" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+              <path d="M7.5 9.5H16.2V11.4H9.8V15.1H14.8V16.9H9.8V22.5H7.5V9.5Z" fill="currentColor"/>
+              <path d="M17.3 20.1C18.4 20.8 19.6 21.1 20.9 21.1C22.4 21.1 23.3 20.4 23.3 19.3C23.3 18.2 22.5 17.7 20.7 17.2L19.6 16.9C17.6 16.3 16.5 15.2 16.5 13.4C16.5 11.2 18.3 9.7 21 9.7C22.4 9.7 23.7 10.1 24.7 10.8L23.7 12.6C22.9 12 22 11.7 20.9 11.7C19.6 11.7 18.8 12.3 18.8 13.2C18.8 14.1 19.4 14.6 21 15L22.2 15.3C24.4 15.9 25.6 17.1 25.6 19.1C25.6 21.6 23.7 23.2 20.8 23.2C19 23.2 17.4 22.6 16.2 21.7L17.3 20.1Z" fill="currentColor"/>
+              <line x1="5" y1="27" x2="27" y2="5" stroke="#D99A4E" stroke-width="1.45"/>
             </svg>
-            <span>ORÇAMENTO NO WHATSAPP</span>
-          </a>
-
-          <a href="#" class="pill-cta pill-cta--dark js-instagram-link" target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.9"/>
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/>
-              <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>
-            </svg>
-            <span>INSTAGRAM</span>
-          </a>
-        </div>
+          </span>
+          <span>Fábio Sousa</span>
+        </strong>
+        <span class="footer-sales__sep" aria-hidden="true">·</span>
+        <span>Goiânia-GO</span>
       </div>
 
-      <div class="footer-compact__sign">
-        <span>Desenvolvido por</span>
-        <strong class="footer-compact__brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          Fábio <span>Sousas</span>
-        </strong>
-        <span class="footer-compact__year">&copy; <span id="currentYear">2026</span></span>
+      <div class="footer-sales__right">
+        <a
+          href="https://instagram.com/ofabiosousas"
+          class="footer-sales__link js-instagram-link"
+          data-cta="rodape-instagram"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.9"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>
+          </svg>
+          <span class="js-instagram-handle">@ofabiosousas</span>
+        </a>
+        <span class="footer-sales__sep" aria-hidden="true">·</span>
+        <span class="footer-sales__year">&copy; <span id="currentYear">2026</span></span>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       MODAL INTERATIVO DE DETALHES DO PROJETO
+       CTA FIXO NO RODAPÉ (APENAS NO MOBILE)
+  ========================================================== -->
+  <div class="mobile-sticky-cta" id="mobileStickyCta" role="region" aria-label="Ação rápida de diagnóstico">
+    <a
+      href="#"
+      class="mobile-sticky-cta__btn js-wa-cta"
+      data-cta="rodape-fixo-mobile"
+      data-pacote="diagnostico"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Pedir meu diagnóstico gratuito</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       MODAL INTERATIVO DE DETALHES DO PROJETO (PRESERVADO)
   ========================================================== -->
   <div
     class="modal"
@@ -341,7 +925,7 @@
     <div class="modal__backdrop" data-modal-close></div>
     <div class="modal__dialog" role="document">
       <div class="modal__topbar">
-        <button type="button" class="modal__back-btn" id="modalBackTop" data-modal-close aria-label="Voltar ao portfólio">
+        <button type="button" class="modal__back-btn" id="modalBackTop" data-modal-close aria-label="Voltar aos trabalhos">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -365,7 +949,7 @@
 
         <div class="modal__info-col">
           <div class="modal__meta">
-            <span class="badge badge--accent" id="modalCategory">Categoria</span>
+            <span class="badge badge--accent" id="modalCategory">Segmento</span>
             <span class="modal__year" id="modalYear">2026</span>
           </div>
 
@@ -373,13 +957,13 @@
           <p class="modal__client" id="modalClient">Cliente</p>
           <p class="modal__description" id="modalDescription"></p>
 
-          <div class="modal__block">
-            <h4 class="modal__block-title">Entregáveis</h4>
+          <div class="modal__block" id="modalDeliverablesBlock">
+            <h4 class="modal__block-title">O que foi entregue:</h4>
             <ul class="modal__deliverables" id="modalDeliverables"></ul>
           </div>
 
-          <div class="modal__block">
-            <h4 class="modal__block-title">Padrão Técnico</h4>
+          <div class="modal__block" id="modalSpecsBlock">
+            <h4 class="modal__block-title">Detalhes</h4>
             <div class="modal__specs" id="modalSpecs"></div>
           </div>
 
@@ -391,26 +975,34 @@
               </svg>
             </a>
 
-            <a href="#" id="modalWhatsappBtn" class="pill-cta pill-cta--dark" target="_blank" rel="noopener noreferrer">
+            <a
+              href="#"
+              id="modalWhatsappBtn"
+              class="pill-cta pill-cta--dark js-wa-cta"
+              data-cta="projeto"
+              data-pacote="projeto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span>QUERO UM ASSIM</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="modal__bottombar" aria-label="Navegação entre projetos">
-        <button type="button" class="modal__nav-pill" id="modalPrev" aria-label="Projeto anterior">
+      <div class="modal__bottombar" aria-label="Navegação entre trabalhos">
+        <button type="button" class="modal__nav-pill" id="modalPrev" aria-label="Trabalho anterior">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Anterior</span>
         </button>
 
-        <button type="button" class="modal__nav-pill modal__nav-pill--center" data-modal-close aria-label="Voltar para a lista de projetos">
+        <button type="button" class="modal__nav-pill modal__nav-pill--center" data-modal-close aria-label="Voltar para a lista de trabalhos">
           <span>Voltar</span>
         </button>
 
-        <button type="button" class="modal__nav-pill" id="modalNext" aria-label="Próximo projeto">
+        <button type="button" class="modal__nav-pill" id="modalNext" aria-label="Próximo trabalho">
           <span>Próximo</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
